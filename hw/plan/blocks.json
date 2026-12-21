@@ -1,0 +1,188 @@
+{
+  "goal": "สร้างระบบ ShopSnap (โจทย์ 4 แทร็ก B · ป้ายเครื่อง hw-38b-efupa7 · NONCE efupa7ainn6r · SEED 2822728898) ครบ: เว็บ Next.js + PostgreSQL Outbox + Dispatcher พอร์ต 3430 โหมดจำลอง (NGINX least_conn + mock-ai-0/1 แบบ OpenAI-compatible) และโหมด GPU, ชุด AI เทรน LoRA Qwen/Qwen3-VL-2B-Instruct (DDP 2 GPU, baseline = โมเดลฐานไม่มี adapter), GPU Serving vLLM 1 replica ต่อ GPU ที่ 8001/8002 หลัง NGINX 8080 (c1/c2/c3, proxy_buffering off), สคริปต์วัดชุดลับ loadgen(stream) failover summarize และ Live Training Dashboard + เครื่องมือหลักฐาน · สเปกอยู่ใน /workspace/plans/shopsnap/ref/ (README.md = โจทย์กลาง, PROBLEM.md = โจทย์ข้อ 4, docs/ = REQUIREMENTS/DESIGN/TEST-DATA/BUGS-SECRET) ต้องทำตาม docs/DESIGN.md ตรงตัว",
+  "name": "shopsnap",
+  "blocks": [
+    {
+      "id": "B01",
+      "title": "โครงโปรเจกต์ docker-compose, .env.example และ Next.js scaffold",
+      "size": "S",
+      "depends_on": [],
+      "skill": "ayolo",
+      "difficulty": 2,
+      "output": "docker-compose.yml",
+      "done": "docker-compose.yml มี 5 service ชื่อ web db nginx mock-ai-0 mock-ai-1 (web 127.0.0.1:3430, mount ./logs สำหรับ nginx_access.log) · .env.example มี AI_MODE=mock ENABLE_TEST_API=1 TEST_KEY=hw-test-key BUG_MODE=0 MOCK_DELAY_MS=200 STUDENT_TAG=hw-38b-efupa7 AI_BASE_URL AI_API_KEY · web/ มี package.json Dockerfile next.config tsconfig",
+      "detail": "อ่าน ref/docs/DESIGN.md หัวข้อข้อกำหนดของเว็บเพื่อการตรวจ และดูโครงจาก ref/code_reference/sitesafe_app/ และ ref/example_web/ · สร้างโครง Next.js 15 + TypeScript (App Router) ใน web/ ที่ build ได้ใน Docker (node:20-alpine, output standalone) · ใส่ .gitignore กัน .env node_modules .next · ห้ามใส่ค่าลับจริง · ตอบสั้นว่าสร้างไฟล์อะไร"
+    },
+    {
+      "id": "B02",
+      "title": "โลโก้ ShopSnap (SVG)",
+      "size": "S",
+      "depends_on": [],
+      "skill": "best_of",
+      "n": 2,
+      "difficulty": 1,
+      "output": "web/public/logo.svg",
+      "done": "SVG เดียว viewBox 0 0 64 64 รูปถุงช้อปปิ้งกับป้ายราคา/กล้อง โทนม่วง-ชมพู ไม่มีข้อความยาว ขนาดไฟล์ < 4 KB และเป็น SVG ที่ถูกต้อง",
+      "detail": "ตอบเป็นโค้ด SVG ล้วนเพียงก้อนเดียว"
+    },
+    {
+      "id": "B03",
+      "title": "PostgreSQL schema, migration และ seed บัญชีทดสอบ",
+      "size": "M",
+      "depends_on": [
+        "B01"
+      ],
+      "skill": "ayolo",
+      "difficulty": 2,
+      "output": "web/db/schema.sql",
+      "done": "web/db/schema.sql + web/lib/db.ts + web/db/migrate.ts รันตอน start แบบ idempotent: ตาราง users units batches items (status original_status seq attempts urgent submit_date Asia/Bangkok upstream request_id answer raw image_w image_h) overrides dispatcher_state upstream_stats และ seed staff1/staff2/reviewer1/admin1 รหัส Hw-test-pass (bcrypt)",
+      "detail": "ทำตาม ER diagram ใน ref/docs/DESIGN.md · ดูตัวอย่าง ref/code_reference/sitesafe_app/web/db/ · มี index สำหรับ Outbox (status, urgent, created_at)"
+    },
+    {
+      "id": "B04",
+      "title": "กติกา R1-R4, G1-G12, BUG_MODE=1, RBAC และ unit test",
+      "size": "M",
+      "depends_on": [
+        "B01"
+      ],
+      "skill": "review",
+      "worker": "yolo",
+      "max_rounds": 2,
+      "difficulty": 3,
+      "output": "web/lib/rules.ts",
+      "done": "web/lib/rules.ts เป็นที่เดียวของกติกา: evaluateStatus(answer, S) ตาม R1 (conf_pct >=80 OK, 50-79 WARN, <50 ALERT) R2 (L<20 หรือ L>200 อย่างน้อย WARN) R3 (Personal Care อย่างน้อย WARN) R4 (S<50 INVALID) + G7, parseModelOutput(text, logprobs) คืน answer {category gender colour conf_pct=floor(exp(sum logprob ของ token ค่า category)*100) desc_len} หรือ null, ตรวจ G1 G2 G3, G6 Retry-After = max(60, ceil((P+n-200)/8)*60), G8 code point หลัง trim >= 10, G9 ปัดครึ่งขึ้นทศนิยม 1 ด้วยเลขจำนวนเต็ม, G10 < 75.0, BUG_MODE=1 ฝังบั๊ก 3 ข้อตาม ref/docs/BUGS-SECRET.md เท่านั้น · web/lib/auth.ts access.ts report.ts · web/tests/rules.test.ts (vitest) ครอบทุกค่าขอบใน ref/docs/TEST-DATA.md และผ่านทั้งหมด",
+      "detail": "อ่าน ref/docs/REQUIREMENTS.md ref/docs/TEST-DATA.md ref/docs/BUGS-SECRET.md · ห้ามมีคอมเมนต์หรือชื่อตัวแปรที่บอกใบ้บั๊กในโค้ด (เช่น ไม่เขียนคำว่า bug ข้างเงื่อนไข) · ใช้เลขจำนวนเต็มเทียบค่าขอบร้อยละ"
+    },
+    {
+      "id": "B05",
+      "title": "mock-ai-0/1 และ NGINX โหมดจำลอง",
+      "size": "S",
+      "depends_on": [
+        "B01"
+      ],
+      "skill": "ayolo",
+      "difficulty": 2,
+      "output": "nginx/nginx.conf",
+      "done": "nginx/nginx.conf: upstream least_conn mock-ai-0 mock-ai-1 + proxy_buffering off + proxy_next_upstream error timeout non_idempotent + max_fails=1 fail_timeout=30s + ตรวจ Bearer + log_format hw (ช่องท้าย hw-38b-efupa7) เขียน /var/log/nginx/nginx_access.log + add_header X-Request-Id/X-Upstream + client_max_body_size 32m · mock-ai/server.py + Dockerfile ตอบ GET /health และ POST /v1/chat/completions (stream และไม่ stream, logprobs) ตาม API contract ใน DESIGN.md จากชื่อไฟล์ k<หมวด>_f<conf_pct>_d<L> ค่าตั้งต้น kA_f90_d100 (description ยาว L ตัวอักษรพอดี, logprobs ของ token category รวมแล้วได้ conf_pct พอดี), poison=500 เสมอ, fail2=500 ใน X-Attempt 1-2, หน่วง MOCK_DELAY_MS",
+      "detail": "อ่าน ref/docs/DESIGN.md (API contract + mock) และ ref/README.md หัวข้อรูปแบบล็อก NGINX · ชื่อไฟล์ส่งมาใน text ของ user message ตาม contract · upstream โหมดจำลองชื่อ mock-ai-0:8000 และ mock-ai-1:8000"
+    },
+    {
+      "id": "B06",
+      "title": "Outbox Dispatcher (G4 4:1, G5 ลองซ้ำ 3 ครั้ง, telemetry)",
+      "size": "L",
+      "depends_on": [
+        "B03",
+        "B04",
+        "B05"
+      ],
+      "skill": "review",
+      "worker": "yolo",
+      "max_rounds": 2,
+      "difficulty": 3,
+      "output": "web/dispatcher/index.ts",
+      "done": "web/dispatcher/index.ts รันเป็น loop ใน container web: หยิบด้วย FOR UPDATE SKIP LOCKED ตาม G4 (ด่วนก่อน ด่วนติดกันไม่เกิน 4 เมื่อมีปกติรอ), ตั้ง data-seq ครั้งแรกเท่านั้น, อ่านขนาดภาพจริง (S = ด้านสั้น) แล้วส่ง POST /v1/chat/completions ผ่าน AI_BASE_URL พร้อม Bearer + X-Attempt ด้วย system prompt จาก ai/train/prompt.md, temperature 0, max_tokens 160, logprobs true, top_logprobs 1, model shopsnap, timeout 60 s, ลองซ้ำรวมไม่เกิน 3 ครั้งแล้ว ERROR, บันทึก X-Request-Id X-Upstream raw (text logprobs completion_tokens) แปลงด้วย parseModelOutput (null = ล้มเหลวตาม G5) แล้วคิดสถานะด้วย rules.ts, อัปเดต upstream_stats (count, last_ok, last_fail) ต่อ upstream โดยแยกค่า X-Upstream ที่มีจุลภาค, หยุด/เปิดได้ด้วย dispatcher_state, งานพร้อมกันได้หลายรายการ (concurrency 8) แต่ลำดับการหยิบยังถูก G4 และชุด 30 รายการเสร็จใน 60 s",
+      "detail": "อ่าน ref/docs/DESIGN.md หัวข้อ Outbox/Dispatcher · ดู ref/code_reference/receipt_app/"
+    },
+    {
+      "id": "B07",
+      "title": "Next.js API routes (auth, submit, results, override, report, CSV, telemetry, health, test API)",
+      "size": "L",
+      "depends_on": [
+        "B03",
+        "B04"
+      ],
+      "skill": "yolo",
+      "difficulty": 3,
+      "output": "web/app/api/submit/route.ts",
+      "done": "API ครบตาม DESIGN.md: /api/health {status:ok}, login/logout (cookie session), POST /api/submit (G1 G2 G3 G6 อ่านขนาดภาพจริงเก็บ image_w image_h, ปฏิเสธทั้งชุดไม่บันทึกอะไร, 429 + Retry-After), GET results ตามสิทธิ์ G12, POST override (G8), report + CSV คอลัมน์ date,unit,total,ok,warn,alert,invalid,error,ok_rate, telemetry (เฉพาะ admin1), POST /api/test/reset และ /api/test/dispatcher ต้องมี X-Test-Key และ ENABLE_TEST_API=1, ผู้ไม่มีสิทธิ์ได้ 403",
+      "detail": "อ่าน ref/docs/DESIGN.md และ ref/docs/REQUIREMENTS.md · reset ต้องล้างรายการ ผล รายงาน คงบัญชี ตั้ง seq กลับ 0 และเปิด dispatcher"
+    },
+    {
+      "id": "B08",
+      "title": "หน้าเว็บทุกเส้นทางพร้อม data-testid และ build-stamp",
+      "size": "L",
+      "depends_on": [
+        "B02",
+        "B07"
+      ],
+      "skill": "yolo",
+      "difficulty": 3,
+      "output": "web/app/results/page.tsx",
+      "done": "หน้า /login /submit /results (+กล่อง override) /report /telemetry มี data-testid และ data-* ครบตามตารางใน DESIGN.md, /results ไม่แบ่งหน้า (>=300 แถว) ใหม่อยู่บนและรีเฟรชเองทุก 2 s, /report เปิดเป็นวันนี้ Asia/Bangkok มี data-alert red/none (เกณฑ์ 75.0), build-stamp ท้ายทุกหน้าแสดง STUDENT_TAG AI_MODE commit สั้น (GIT_COMMIT env) เวลา UTC และ VAST_INSTANCE_ID เมื่อโหมด gpu, ผู้ไม่มีสิทธิ์ถูกพาไป /login",
+      "detail": "ใช้ logo.svg จาก web/public/ (ถ้ายังไม่มีให้ใช้ไฟล์ที่ B02 ตอบไว้ใน {{file:B02}}) · UI เรียบ อ่านง่าย ภาษาไทย"
+    },
+    {
+      "id": "B09",
+      "title": "ชุดเทรน YOLO11s: ดาวน์โหลด, split.json, DATA-CARD, train พร้อมล็อกทุก step, baseline epoch 3, เลือก conf_threshold, val_predictions",
+      "size": "L",
+      "depends_on": [
+        "B01"
+      ],
+      "skill": "yolo",
+      "difficulty": 3,
+      "output": "ai/train/train.py",
+      "done": "ai/train/ มี download.py (Roboflow construction-site-safety v28 YOLO ด้วย ROBOFLOW_API_KEY ใช้ train 2605 + valid 114 ห้ามแตะ test) make_split.py (split.json {train,val:[{id,sha256}]} + DATA-CARD.md นับภาพ/กรอบต่อคลาส + คัดลอก data.yaml) train.py (yolo11s.pt, seed=SEED, epochs ตั้งได้ >=10, imgsz 640, ห้ามใช้ time=, callback เขียน ~/hw/results/train/train-log.csv ทุก batch tag,ts_utc,step,epoch,train_loss,lr,gpu_mem_mb และ val-log.csv ทุก epoch tag,ts_utc,epoch,step,val_loss,val_metric(mAP50) ขณะรัน, คัดลอก weights epoch 3 เป็น baseline.pt, จบแล้วคัดลอก best.pt baseline.pt ไป ~/hw/results/train/weights/, เขียน train-config.json model-card.json curves.png) val_eval.py (เลือก conf_threshold ค่าเดียวบน validation ให้ f1_no_hardhat สูงสุด, เขียน val_predictions.jsonl ตาม schema พร้อม truth ของทั้ง baseline และ trained และ val_summary.json ตามสูตรโจทย์ ปัดตามโจทย์) · ทดสอบ train.py --smoke (2 epoch ภาพ 16 ภาพ CPU) ผ่าน",
+      "detail": "อ่าน ref/README.md (ค่าที่ได้จาก nonce, schema ของไฟล์ผล, ข้อควรระวัง Ultralytics) ref/PROBLEM.md และดู ref/code_reference/lab1/ · ทุกสคริปต์อ่าน NONCE STUDENT_TAG SEED จาก env · ทุกบรรทัดมีช่อง tag · คลาสยึดตามชื่อใน data.yaml"
+    },
+    {
+      "id": "B10",
+      "title": "GPU serving: vLLM 2 replica + LoRA, cluster.sh c1/c2/c3, nginx GPU และ run_eval.py",
+      "size": "M",
+      "depends_on": [
+        "B09"
+      ],
+      "skill": "review",
+      "worker": "ayolo",
+      "max_rounds": 2,
+      "difficulty": 3,
+      "output": "ai/serve/cluster.sh",
+      "done": "ai/serve/cluster.sh {c1|c2|c3|stop|stop-gpu1} เปิด vLLM Qwen/Qwen3-VL-2B-Instruct --enable-lora --lora-modules shopsnap=<adapter> --max-logprobs 20 ด้วย CUDA_VISIBLE_DEVICES 0 พอร์ต 8001 และ 1 พอร์ต 8002 (c1 --max-num-seqs 1 GPU0, c2 --max-num-seqs 256 GPU0, c3 ทั้ง 2 GPU 256 --gpu-memory-utilization 0.90) รอ /health และตรวจ GPU ว่างก่อนเปิด (ฆ่า VLLM::EngineCore ค้าง) · ai/serve/nginx.conf nginx_c1.conf nginx_c2.conf (least_conn proxy_buffering off proxy_next_upstream error timeout non_idempotent max_fails=1 fail_timeout=30s log ไป /root/hw/results/serving/ key จากไฟล์ include ที่ไม่ commit) · ai/eval/run_eval.py ยิงชุดลับตาม ORDER ผ่าน 127.0.0.1:8080 พร้อมกัน 4 คำขอ model baseline หรือ shopsnap ใช้ prompt.md เดียวกัน temperature 0 max_tokens 160 logprobs เขียน predictions.jsonl ตาม schema (raw.text raw.logprobs ของ token ค่า category raw.completion_tokens) อ่าน X-Request-Id X-Upstream จาก header ห้ามสร้างเอง error บันทึก answer null",
+      "detail": "อ่าน ref/README.md (2 แทร็ก, การวัดคุณภาพบนชุดลับ, schema, รูปแบบล็อก NGINX) และดู ref/code_reference/lab7/ ref/code_reference/receipt_lb/ · ไม่มี GPU ตอนนี้ ทดสอบ run_eval กับ mock-ai ได้"
+    },
+    {
+      "id": "B11",
+      "title": "loadgen, failover, summarize (คำนวณ summary.json ตามนิยาม hw_checker)",
+      "size": "M",
+      "depends_on": [
+        "B10"
+      ],
+      "skill": "yolo",
+      "difficulty": 3,
+      "output": "ai/loadgen/loadgen.py",
+      "done": "ai/loadgen/loadgen.py closed-loop think 0 stream true temperature 0 max_tokens 160 stream_options include_usage ขั้น N 1,2,4,8,16,32,64,128,256,512 warm-up 10 s + วัด 60 s หยุดเมื่อไม่ผ่าน SLO (ttft p95<=2000ms, speed p5>=15.0 tok/s, error<1%) 2 ขั้นติดกัน ผู้ใช้ u ครั้ง j ใช้ ORDER[(u+j)%len] เขียน loadgen_raw.jsonl ครบทุกช่อง (tag request_id x_upstream status error config n run user item_id level_start t_start t_first(chunk แรกที่มีข้อความ) t_end completion_tokens stream_broken) error = non-200/timeout 60s/สตรีมขาดก่อน [DONE]/completion_tokens<2 · failover.py N_f=max(1,floor(cap_c3*0.5)) 90 s หยุด 8002 ที่วินาที 30 ด้วย cluster.sh stop-gpu1 เขียน failover_timeline.json · summarize.py คำนวณ summary.json (nearest-rank, นับตาม t_start ใน [start+10,start+70), รอบแรก, ttft_p95_ms speed_p5_tps tokens_per_s, failover 3 ช่วง + stream_broken) · tests/test_summarize.py ผ่าน",
+      "detail": "อ่าน ref/README.md หัวข้อการวัด Serving และ schema ของ loadgen_raw/summary/failover_timeline · ดู ref/code_reference/lab7/loadgen.py"
+    },
+    {
+      "id": "B12",
+      "title": "Live Training Dashboard และเครื่องมือหลักฐาน (Vast screenshot, timelapse, backcheck, GIF)",
+      "size": "M",
+      "depends_on": [
+        "B01"
+      ],
+      "skill": "review",
+      "worker": "yolo",
+      "max_rounds": 2,
+      "difficulty": 3,
+      "output": "dashboard/server.mjs",
+      "done": "dashboard/server.mjs หน้า 1280x720 4 ช่อง (1 ภาพล่าสุด vast.png, 2 nvidia-smi GPU 0/1 ผ่าน ssh ทุก <=5 s, 3 กราฟ train/val loss + val_metric จาก train-log.csv val-log.csv ที่ดึงผ่าน ssh, 4 eval progress นับบรรทัด/error/ต่อ upstream ของ baseline_predictions predictions) มุมจอ นาฬิกา UTC วินาที nonce sha สั้นของ ~/evidence phase · dashboard/vast_shot.mjs (Playwright storageState จาก VAST_STATE นอก repo ฉีด CSS เบลออีเมล ยอดเงิน API key ทุกภาพ) · dashboard/timelapse.mjs (ทุก 20 s JPEG q70 1280px ≤150KB ชื่อ <phase>_0001.jpg แล้ว scp ไป ~/evidence/evidence/live/timelapse/frames/ ทันที) · dashboard/backcheck.mjs (วิดีโอ ≤60 s Billing → Instances ว่าง มีนาฬิกา UTC + nonce เบลอข้อมูลส่วนตัว แปลงเป็น mp4 h264 1280x720 ≤10MB) · dashboard/gif.sh (webm→gif 10fps กว้าง 960 ≤20s ≤3MB) · README.md วิธีใช้",
+      "detail": "อ่าน ref/README.md หัวข้อระบบหลักฐาน ขั้นที่ 4 6 7 และเพดานขนาดไฟล์ · ค่า SSH host/port/key, NONCE, VAST_STATE อ่านจาก env · ห้าม commit storage state"
+    },
+    {
+      "id": "B13",
+      "title": "รวมระบบ เปิดโหมดจำลองด้วย 3 คำสั่ง และ smoke test V1-V17",
+      "size": "M",
+      "depends_on": [
+        "B06",
+        "B08",
+        "B11",
+        "B12"
+      ],
+      "skill": "yolo",
+      "difficulty": 3,
+      "exclusive": true,
+      "output": "TEST.md",
+      "done": "cp .env.example .env && docker compose up -d --build แล้ว /api/health ตอบ 200 ภายใน 600 s · ทดสอบด้วย curl/สคริปต์: ล็อกอิน 4 บัญชี ค่าขอบ R1-R4 ทุกจุดตาม TEST-DATA (รวมภาพ 49x80 50x80 51x80) ได้สถานะถูก, G1 30/31, G3 5/6, G4 data-seq, G5 fail2/poison attempts=3, G6 200/201 + Retry-After 60, G8 9/10/11, report+CSV, สิทธิ์ G12, upstream 2 แถว และ nginx_access.log มี 2 upstream, docker compose stop mock-ai-1 แล้ว 20 รายการไม่ ERROR, BUG_MODE=1 ทำให้ผิด 3 กติกา · บันทึกผลใน TEST.md · แก้ไฟล์ของบล็อกอื่นได้",
+      "detail": "ถ้าเจอ docker ใน container ให้รันจริง · แก้ปัญหาจน smoke ผ่านทั้งหมด"
+    }
+  ]
+}
