@@ -1,0 +1,8 @@
+# local outputs (frames, vast.png, videos) — evidence goes to the evidence-live branch via the rented machine, not main
+.out/
+node_modules/
+# Playwright storage state / secrets must never be committed (keep VAST_STATE outside the repo)
+*storage*state*.json
+*.storageState.json
+vast_state*.json
+.env
