@@ -1,0 +1,1074 @@
+{
+  "passed": 166,
+  "total": 166,
+  "sections": {
+    "V1": [
+      18,
+      18
+    ],
+    "V2": [
+      7,
+      7
+    ],
+    "V3": [
+      7,
+      7
+    ],
+    "V4": [
+      5,
+      5
+    ],
+    "V5": [
+      4,
+      4
+    ],
+    "V6": [
+      7,
+      7
+    ],
+    "V7": [
+      12,
+      12
+    ],
+    "V8": [
+      5,
+      5
+    ],
+    "V9": [
+      8,
+      8
+    ],
+    "V10": [
+      8,
+      8
+    ],
+    "V11": [
+      11,
+      11
+    ],
+    "V12": [
+      10,
+      10
+    ],
+    "V13": [
+      10,
+      10
+    ],
+    "V14": [
+      37,
+      37
+    ],
+    "V15": [
+      6,
+      6
+    ],
+    "V16": [
+      4,
+      4
+    ],
+    "V17": [
+      7,
+      7
+    ]
+  },
+  "checks": [
+    {
+      "section": "V1",
+      "check": "GET /api/health → 200 {status: ok}",
+      "ok": true,
+      "detail": "{\"status\":\"ok\"}"
+    },
+    {
+      "section": "V1",
+      "check": "login staff1 → 200 role=staff redirect=/submit (HttpOnly·SameSite=Lax)",
+      "ok": true,
+      "detail": "200 {'user': {'id': '33d3bdde-2acf-4574-a5b9-a088d747eaff', 'username': 'staff1', 'role': 'staff', 'unit': 'U1'}, 'redirect': '/submit'}"
+    },
+    {
+      "section": "V1",
+      "check": "login staff2 → 200 role=staff redirect=/submit (HttpOnly·SameSite=Lax)",
+      "ok": true,
+      "detail": "200 {'user': {'id': '94744558-3f68-470e-951d-f438f2e40bda', 'username': 'staff2', 'role': 'staff', 'unit': 'U2'}, 'redirect': '/submit'}"
+    },
+    {
+      "section": "V1",
+      "check": "login reviewer1 → 200 role=reviewer redirect=/results (HttpOnly·SameSite=Lax)",
+      "ok": true,
+      "detail": "200 {'user': {'id': 'ea45030d-72d0-4e0c-bb65-735ac53ecf04', 'username': 'reviewer1', 'role': 'reviewer', 'unit': None}, 'redirect': '/results'}"
+    },
+    {
+      "section": "V1",
+      "check": "login admin1 → 200 role=admin redirect=/telemetry (HttpOnly·SameSite=Lax)",
+      "ok": true,
+      "detail": "200 {'user': {'id': '95687f04-f180-4313-8083-6d75d444d48f', 'username': 'admin1', 'role': 'admin', 'unit': None}, 'redirect': '/telemetry'}"
+    },
+    {
+      "section": "V1",
+      "check": "login staff1/Wrong-Pass → 401",
+      "ok": true,
+      "detail": "401"
+    },
+    {
+      "section": "V1",
+      "check": "login nobody/Hw-test-pass → 401",
+      "ok": true,
+      "detail": "401"
+    },
+    {
+      "section": "V1",
+      "check": "/login has login-username/password/submit + build-stamp",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V1",
+      "check": "staff1 /submit → 200 with testids + build-stamp",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "section": "V1",
+      "check": "staff1 /results → 200 with testids + build-stamp",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "section": "V1",
+      "check": "reviewer1 /results → 200 with testids + build-stamp",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "section": "V1",
+      "check": "reviewer1 /report → 200 with testids + build-stamp",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "section": "V1",
+      "check": "admin1 /telemetry → 200 with testids + build-stamp",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "section": "V1",
+      "check": "submit-files is <input type=file multiple accept=\"image/jpeg,image/png...\">",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V1",
+      "check": "submit kA_f90_d100.jpg → 201",
+      "ok": true,
+      "detail": "{\"batch_id\":\"58953263-a66e-4a2f-9a3b-08ce1cffc4cb\",\"unit\":\"U1\",\"urgent\":false,\"count\":1,\"items\":[{\"id\":1,\"filename\":\"kA_f90_d100.jpg\",\"image_w\":60,\"image_h\":80,\"status\":\"QUEUED\"}]}"
+    },
+    {
+      "section": "V1",
+      "check": "kA_f90_d100.jpg (60x80) → OK (Apparel, conf=90, desc=100, S=60)",
+      "ok": true,
+      "detail": "OK S=60 ans={'colour': 'Black', 'gender': 'Unisex', 'category': 'Apparel', 'conf_pct': 90, 'desc_len': 100}"
+    },
+    {
+      "section": "V1",
+      "check": "request_id 32 hex · upstream saved",
+      "ok": true,
+      "detail": "rid=dc11600a16b5c32386277b7499581f72 up=172.21.0.3:8000"
+    },
+    {
+      "section": "V1",
+      "check": "/results renders result-row with data-item/status/upstream/request-id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V2",
+      "check": "submit 6 R1 files → 201",
+      "ok": true,
+      "detail": "201"
+    },
+    {
+      "section": "V2",
+      "check": "R1 kA_f49_d100.jpg → ALERT (conf=49)",
+      "ok": true,
+      "detail": "got status=ALERT conf=49"
+    },
+    {
+      "section": "V2",
+      "check": "R1 kA_f50_d100.jpg → WARN (conf=50)",
+      "ok": true,
+      "detail": "got status=WARN conf=50"
+    },
+    {
+      "section": "V2",
+      "check": "R1 kA_f51_d100.jpg → WARN (conf=51)",
+      "ok": true,
+      "detail": "got status=WARN conf=51"
+    },
+    {
+      "section": "V2",
+      "check": "R1 kA_f79_d100.jpg → WARN (conf=79)",
+      "ok": true,
+      "detail": "got status=WARN conf=79"
+    },
+    {
+      "section": "V2",
+      "check": "R1 kA_f80_d100.jpg → OK (conf=80)",
+      "ok": true,
+      "detail": "got status=OK conf=80"
+    },
+    {
+      "section": "V2",
+      "check": "R1 kA_f81_d100.jpg → OK (conf=81)",
+      "ok": true,
+      "detail": "got status=OK conf=81"
+    },
+    {
+      "section": "V3",
+      "check": "submit 6 R2 files → 201",
+      "ok": true,
+      "detail": "201"
+    },
+    {
+      "section": "V3",
+      "check": "R2 kA_f90_d19.jpg → WARN (desc_len=19)",
+      "ok": true,
+      "detail": "got status=WARN desc_len=19"
+    },
+    {
+      "section": "V3",
+      "check": "R2 kA_f90_d20.jpg → OK (desc_len=20)",
+      "ok": true,
+      "detail": "got status=OK desc_len=20"
+    },
+    {
+      "section": "V3",
+      "check": "R2 kA_f90_d21.jpg → OK (desc_len=21)",
+      "ok": true,
+      "detail": "got status=OK desc_len=21"
+    },
+    {
+      "section": "V3",
+      "check": "R2 kA_f90_d199.jpg → OK (desc_len=199)",
+      "ok": true,
+      "detail": "got status=OK desc_len=199"
+    },
+    {
+      "section": "V3",
+      "check": "R2 kA_f90_d200.jpg → OK (desc_len=200)",
+      "ok": true,
+      "detail": "got status=OK desc_len=200"
+    },
+    {
+      "section": "V3",
+      "check": "R2 kA_f90_d201.jpg → WARN (desc_len=201)",
+      "ok": true,
+      "detail": "got status=WARN desc_len=201"
+    },
+    {
+      "section": "V4",
+      "check": "submit 4 R3 files → 201",
+      "ok": true,
+      "detail": "201"
+    },
+    {
+      "section": "V4",
+      "check": "R3 kP_f90_d100.jpg (Personal Care) → WARN",
+      "ok": true,
+      "detail": "got status=WARN cat=Personal Care"
+    },
+    {
+      "section": "V4",
+      "check": "R3 kA_f90_d100.jpg (Apparel) → OK",
+      "ok": true,
+      "detail": "got status=OK cat=Apparel"
+    },
+    {
+      "section": "V4",
+      "check": "R3 kC_f90_d100.jpg (Accessories) → OK",
+      "ok": true,
+      "detail": "got status=OK cat=Accessories"
+    },
+    {
+      "section": "V4",
+      "check": "R3 kF_f90_d100.jpg (Footwear) → OK",
+      "ok": true,
+      "detail": "got status=OK cat=Footwear"
+    },
+    {
+      "section": "V5",
+      "check": "submit 3 R4 real-dimension JPEGs (49/50/51 x 80) → 201",
+      "ok": true,
+      "detail": "201"
+    },
+    {
+      "section": "V5",
+      "check": "R4 kA_f90_d100.jpg (49x80, S=49) → INVALID",
+      "ok": true,
+      "detail": "got status=INVALID S=49"
+    },
+    {
+      "section": "V5",
+      "check": "R4 kA_f90_d100.jpg (50x80, S=50) → OK",
+      "ok": true,
+      "detail": "got status=OK S=50"
+    },
+    {
+      "section": "V5",
+      "check": "R4 kA_f90_d100.jpg (51x80, S=51) → OK",
+      "ok": true,
+      "detail": "got status=OK S=51"
+    },
+    {
+      "section": "V6",
+      "check": "submit 6 G7/Mock files → 201",
+      "ok": true,
+      "detail": "201"
+    },
+    {
+      "section": "V6",
+      "check": "G7/Mock kP_f40_d100.jpg (60x80 jpg) → ALERT",
+      "ok": true,
+      "detail": "got status=ALERT S=60 ans={'colour': 'Black', 'gender': 'Unisex', 'category': 'Personal Care', 'conf_pct': 40, 'desc_len': 100}"
+    },
+    {
+      "section": "V6",
+      "check": "G7/Mock kA_f40_d100.jpg (49x80 jpg) → INVALID",
+      "ok": true,
+      "detail": "got status=INVALID S=49 ans={'colour': 'Black', 'gender': 'Unisex', 'category': 'Apparel', 'conf_pct': 40, 'desc_len': 100}"
+    },
+    {
+      "section": "V6",
+      "check": "G7/Mock kP_f90_d19.jpg (60x80 jpg) → WARN",
+      "ok": true,
+      "detail": "got status=WARN S=60 ans={'colour': 'Black', 'gender': 'Unisex', 'category': 'Personal Care', 'conf_pct': 90, 'desc_len': 19}"
+    },
+    {
+      "section": "V6",
+      "check": "G7/Mock shirt.jpg (60x80 jpg) → OK",
+      "ok": true,
+      "detail": "got status=OK S=60 ans={'colour': 'Black', 'gender': 'Unisex', 'category': 'Apparel', 'conf_pct': 90, 'desc_len': 100}"
+    },
+    {
+      "section": "V6",
+      "check": "G7/Mock kA_f80_d100_a.jpg (60x80 jpg) → OK",
+      "ok": true,
+      "detail": "got status=OK S=60 ans={'colour': 'Black', 'gender': 'Unisex', 'category': 'Apparel', 'conf_pct': 80, 'desc_len': 100}"
+    },
+    {
+      "section": "V6",
+      "check": "G7/Mock kC_f79_d100.png (60x80 png) → WARN",
+      "ok": true,
+      "detail": "got status=WARN S=60 ans={'colour': 'Black', 'gender': 'Unisex', 'category': 'Accessories', 'conf_pct': 79, 'desc_len': 100}"
+    },
+    {
+      "section": "V7",
+      "check": "G1 batch 0 → 422 + 0 rows",
+      "ok": true,
+      "detail": "422 added=0"
+    },
+    {
+      "section": "V7",
+      "check": "G1 batch 1 → 201 + 1 rows",
+      "ok": true,
+      "detail": "201 added=1"
+    },
+    {
+      "section": "V7",
+      "check": "G1 batch 29 → 201 + 29 rows",
+      "ok": true,
+      "detail": "201 added=29"
+    },
+    {
+      "section": "V7",
+      "check": "G1 batch 30 → 201 + 30 rows",
+      "ok": true,
+      "detail": "201 added=30"
+    },
+    {
+      "section": "V7",
+      "check": "G1 30-item batch finishes ≤ 60 s",
+      "ok": true,
+      "detail": "1.78s"
+    },
+    {
+      "section": "V7",
+      "check": "G1 batch 31 → 422 + 0 rows",
+      "ok": true,
+      "detail": "422 added=0"
+    },
+    {
+      "section": "V7",
+      "check": "G2 5,242,879 B PNG + valid JPG → 201 + 2 rows",
+      "ok": true,
+      "detail": "201 added=2"
+    },
+    {
+      "section": "V7",
+      "check": "G2 5,242,880 B PNG + valid JPG → 201 + 2 rows",
+      "ok": true,
+      "detail": "201 added=2"
+    },
+    {
+      "section": "V7",
+      "check": "G2 5,242,881 B PNG + valid JPG → 422 atomic reject (0 rows)",
+      "ok": true,
+      "detail": "422 added=0"
+    },
+    {
+      "section": "V7",
+      "check": "G2 fake.jpg (text) + valid JPG → 422 atomic reject (0 rows)",
+      "ok": true,
+      "detail": "422 added=0"
+    },
+    {
+      "section": "V7",
+      "check": "G2 doc.pdf + valid JPG → 422 atomic reject (0 rows)",
+      "ok": true,
+      "detail": "422 added=0"
+    },
+    {
+      "section": "V7",
+      "check": "all accepted G1/G2 items reach OK",
+      "ok": true,
+      "detail": "count=64 non_ok=[]"
+    },
+    {
+      "section": "V8",
+      "check": "G3 urgent 4 → 201 + 4 rows urgent=true",
+      "ok": true,
+      "detail": "201 added=4"
+    },
+    {
+      "section": "V8",
+      "check": "G3 urgent 5 → 201 + 5 rows urgent=true",
+      "ok": true,
+      "detail": "201 added=5"
+    },
+    {
+      "section": "V8",
+      "check": "G3 urgent 6 → 422 + 0 rows",
+      "ok": true,
+      "detail": "422 added=0"
+    },
+    {
+      "section": "V8",
+      "check": "normal 6 (urgent=false) → 201 urgent=false",
+      "ok": true,
+      "detail": "201"
+    },
+    {
+      "section": "V8",
+      "check": "/results renders data-urgent true (9) & false (6)",
+      "ok": true,
+      "detail": "true=9 false=6"
+    },
+    {
+      "section": "V9",
+      "check": "pause → paused=true",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V9",
+      "check": "while paused all 20 stay QUEUED with seq=None",
+      "ok": true,
+      "detail": "[201, 201, 201]"
+    },
+    {
+      "section": "V9",
+      "check": "resume → paused=false",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V9",
+      "check": "G4 data-seq contiguous 1..20",
+      "ok": true,
+      "detail": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]"
+    },
+    {
+      "section": "V9",
+      "check": "G4 pattern = UUUUNUUUUNUUNNNNNNNN",
+      "ok": true,
+      "detail": "UUUUNUUUUNUUNNNNNNNN"
+    },
+    {
+      "section": "V9",
+      "check": "G4 FIFO within urgent & normal groups",
+      "ok": true,
+      "detail": "u01 u02 u03 u04 n01 u05 u06 u07 u08 n02 u09 u10 n03 n04 n05 n06 n07 n08 n09 n10"
+    },
+    {
+      "section": "V9",
+      "check": "/results renders data-seq=1..20",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V9",
+      "check": "G4 no normal waiting: urgent 5 + 1 picked as seq 1..6 FIFO",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V10",
+      "check": "submit good + fail2 + poison → 201",
+      "ok": true,
+      "detail": "201"
+    },
+    {
+      "section": "V10",
+      "check": "G5 good → OK attempts=1",
+      "ok": true,
+      "detail": "OK att=1"
+    },
+    {
+      "section": "V10",
+      "check": "G5 fail2 → OK attempts=3",
+      "ok": true,
+      "detail": "OK att=3"
+    },
+    {
+      "section": "V10",
+      "check": "G5 poison → ERROR attempts=3",
+      "ok": true,
+      "detail": "ERROR att=3"
+    },
+    {
+      "section": "V10",
+      "check": "G5 no 4th attempt on poison after 2s wait",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "section": "V10",
+      "check": "attempts table has exactly 3 rows for poison (1,2,3 · HTTP 500)",
+      "ok": true,
+      "detail": "['1|500|e14d11befab7fbc34cd97a5c269eec8f', '2|500|c6efbb10cf44d6859356ca89ce1964af', '3|500|0812d9f4778a6a9f27f2d664f4cc8ec4']"
+    },
+    {
+      "section": "V10",
+      "check": "nginx_access.log delta = 7 calls (1+3+3), poison has 3 × 500 ending with tag",
+      "ok": true,
+      "detail": "total_lines=7 poison_lines=3"
+    },
+    {
+      "section": "V10",
+      "check": "G5 poison can be resubmitted as a new item",
+      "ok": true,
+      "detail": "201"
+    },
+    {
+      "section": "V11",
+      "check": "6 × 30 normal (= 180) → 201",
+      "ok": true,
+      "detail": "[201, 201, 201, 201, 201, 201]"
+    },
+    {
+      "section": "V11",
+      "check": "G6 P+n = 199 → 201",
+      "ok": true,
+      "detail": "201"
+    },
+    {
+      "section": "V11",
+      "check": "G6 P+n = 200 → 201",
+      "ok": true,
+      "detail": "201"
+    },
+    {
+      "section": "V11",
+      "check": "G6 P+n = 201 → 429 Retry-After=60 + 0 rows",
+      "ok": true,
+      "detail": "429 RA=60 added=0"
+    },
+    {
+      "section": "V11",
+      "check": "G6 P+n = 208 → 429 Retry-After=60 + 0 rows",
+      "ok": true,
+      "detail": "429 RA=60 added=0"
+    },
+    {
+      "section": "V11",
+      "check": "G6 P+n = 209 → 429 Retry-After=120 + 0 rows",
+      "ok": true,
+      "detail": "429 RA=120 added=0"
+    },
+    {
+      "section": "V11",
+      "check": "G6 P+n = 216 → 429 Retry-After=120 + 0 rows",
+      "ok": true,
+      "detail": "429 RA=120 added=0"
+    },
+    {
+      "section": "V11",
+      "check": "G6 P+n = 217 → 429 Retry-After=180 + 0 rows",
+      "ok": true,
+      "detail": "429 RA=180 added=0"
+    },
+    {
+      "section": "V11",
+      "check": "telemetry-pending = 200 (API and /telemetry page)",
+      "ok": true,
+      "detail": "api=200 page=200"
+    },
+    {
+      "section": "V11",
+      "check": "G6 urgent 5 while P = 200 → 201 and pending stays 200",
+      "ok": true,
+      "detail": "201 pending=200"
+    },
+    {
+      "section": "V11",
+      "check": "205 queued items drain to 205/205 OK after resume",
+      "ok": true,
+      "detail": "205/205 in 5.9s"
+    },
+    {
+      "section": "V12",
+      "check": "setup: both items WARN",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V12",
+      "check": "G8 reason \" 123456789 \" (9) → 422, stays WARN",
+      "ok": true,
+      "detail": "422 st=WARN"
+    },
+    {
+      "section": "V12",
+      "check": "G8 reason \" 1234567890 \" (10) → 200 status=OK original=WARN",
+      "ok": true,
+      "detail": "200 st=OK orig=WARN"
+    },
+    {
+      "section": "V12",
+      "check": "G8 reason 11 chars & Thai \"ตรวจสอบแล้วครับ\" → 200, original stays WARN",
+      "ok": true,
+      "detail": "r11=200 r_th=200 st=ALERT orig=WARN"
+    },
+    {
+      "section": "V12",
+      "check": "overrides table records history with reviewer1 & timestamp",
+      "ok": true,
+      "detail": "['WARN>OK|reviewer1|true', 'WARN>OK|reviewer1|true', 'OK>ALERT|reviewer1|true']"
+    },
+    {
+      "section": "V12",
+      "check": "G8 staff1 override API → 403",
+      "ok": true,
+      "detail": "403"
+    },
+    {
+      "section": "V12",
+      "check": "G8 admin1 override API → 403",
+      "ok": true,
+      "detail": "403"
+    },
+    {
+      "section": "V12",
+      "check": "staff1 /results hides override-open",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V12",
+      "check": "reviewer1 /results shows override-open & data-override-by",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V12",
+      "check": "override dialog has override-status/reason/submit/error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V13",
+      "check": "G9 INVALID+ERROR → ok_rate=NA red=none total=2",
+      "ok": true,
+      "detail": "{'date': '2026-12-21', 'unit': 'U1', 'total': 2, 'ok': 0, 'warn': 0, 'alert': 0, 'invalid': 1, 'error': 1, 'ok_rate': 'NA', 'red': 'none'}"
+    },
+    {
+      "section": "V13",
+      "check": "G9 +1 OK → ok_rate=100.0 red=none total=3",
+      "ok": true,
+      "detail": "{'date': '2026-12-21', 'unit': 'U1', 'total': 3, 'ok': 1, 'warn': 0, 'alert': 0, 'invalid': 1, 'error': 1, 'ok_rate': '100.0', 'red': 'none'}"
+    },
+    {
+      "section": "V13",
+      "check": "G9/G10 +1 WARN → ok_rate=50.0 red=red total=4",
+      "ok": true,
+      "detail": "{'date': '2026-12-21', 'unit': 'U1', 'total': 4, 'ok': 1, 'warn': 1, 'alert': 0, 'invalid': 1, 'error': 1, 'ok_rate': '50.0', 'red': 'red'}"
+    },
+    {
+      "section": "V13",
+      "check": "G9/G10 (146 OK, 49 WARN) → 74.9 / red (API + report-row)",
+      "ok": true,
+      "detail": "api=74.9/red page=74.9/red"
+    },
+    {
+      "section": "V13",
+      "check": "G9/G10 (148 OK, 49 WARN) → 75.1 / none (API + report-row)",
+      "ok": true,
+      "detail": "api=75.1/none page=75.1/none"
+    },
+    {
+      "section": "V13",
+      "check": "G9/G10 (3 OK, 1 WARN) → 75.0 / none (API + report-row)",
+      "ok": true,
+      "detail": "{'date': '2026-12-21', 'unit': 'U1', 'total': 4, 'ok': 3, 'warn': 1, 'alert': 0, 'invalid': 0, 'error': 0, 'ok_rate': '75.0', 'red': 'none'}"
+    },
+    {
+      "section": "V13",
+      "check": "G9/G10 after override 1 OK→WARN: 50.0 / red, total stays 4",
+      "ok": true,
+      "detail": "{'date': '2026-12-21', 'unit': 'U1', 'total': 4, 'ok': 2, 'warn': 2, 'alert': 0, 'invalid': 0, 'error': 0, 'ok_rate': '50.0', 'red': 'red'}"
+    },
+    {
+      "section": "V13",
+      "check": "G11 CSV header & attachment headers",
+      "ok": true,
+      "detail": "['date,unit,total,ok,warn,alert,invalid,error,ok_rate']"
+    },
+    {
+      "section": "V13",
+      "check": "G11 CSV U1 matches /report report-row",
+      "ok": true,
+      "detail": "csv=['4', '2', '2', '0', '0', '0', '50.0'] page=['4', '2', '2', '0', '0', '0', '50.0']"
+    },
+    {
+      "section": "V13",
+      "check": "G11 CSV U2 matches /report report-row",
+      "ok": true,
+      "detail": "csv=['3', '2', '0', '1', '0', '0', '66.7'] page=['3', '2', '0', '1', '0', '0', '66.7']"
+    },
+    {
+      "section": "V14",
+      "check": "G12 staff1 /api/results only U1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V14",
+      "check": "G12 staff2 /api/results only U2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V14",
+      "check": "G12 staff2 /results HTML has U2 and no U1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V14",
+      "check": "G12 reviewer1 sees U1 and U2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V14",
+      "check": "G12 staff1 /report → /login or 403",
+      "ok": true,
+      "detail": "307 /login"
+    },
+    {
+      "section": "V14",
+      "check": "G12 staff1 /telemetry → /login or 403",
+      "ok": true,
+      "detail": "307 /login"
+    },
+    {
+      "section": "V14",
+      "check": "G12 staff1 GET /api/report → 403",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V14",
+      "check": "G12 staff1 GET /api/report/csv → 403",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V14",
+      "check": "G12 staff1 GET /api/telemetry → 403",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V14",
+      "check": "G12 staff2 /report → /login or 403",
+      "ok": true,
+      "detail": "307 /login"
+    },
+    {
+      "section": "V14",
+      "check": "G12 staff2 /telemetry → /login or 403",
+      "ok": true,
+      "detail": "307 /login"
+    },
+    {
+      "section": "V14",
+      "check": "G12 staff2 GET /api/report → 403",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V14",
+      "check": "G12 staff2 GET /api/report/csv → 403",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V14",
+      "check": "G12 staff2 GET /api/telemetry → 403",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V14",
+      "check": "G12 reviewer1 /report → 200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V14",
+      "check": "G12 reviewer1 /submit → /login or 403",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V14",
+      "check": "G12 reviewer1 /telemetry → /login or 403",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V14",
+      "check": "G12 reviewer1 POST /api/batches → 403",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V14",
+      "check": "G12 reviewer1 GET /api/telemetry → 403",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V14",
+      "check": "G12 admin1 /telemetry → 200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V14",
+      "check": "G12 admin1 /submit → /login or 403",
+      "ok": true,
+      "detail": "307 /login"
+    },
+    {
+      "section": "V14",
+      "check": "G12 admin1 /results → /login or 403",
+      "ok": true,
+      "detail": "307 /login"
+    },
+    {
+      "section": "V14",
+      "check": "G12 admin1 /report → /login or 403",
+      "ok": true,
+      "detail": "307 /login"
+    },
+    {
+      "section": "V14",
+      "check": "G12 admin1 POST /api/batches → 403 (0 rows)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V14",
+      "check": "G12 admin1 GET /api/results → 403",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V14",
+      "check": "G12 admin1 GET /api/report → 403",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V14",
+      "check": "G12 anonymous /submit → /login",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V14",
+      "check": "G12 anonymous /results → /login",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V14",
+      "check": "G12 anonymous /report → /login",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V14",
+      "check": "G12 anonymous /telemetry → /login",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V14",
+      "check": "G12 anonymous GET /api/results → 401",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V14",
+      "check": "G12 anonymous POST /api/batches → 401",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V14",
+      "check": "G12 anonymous GET /api/report → 401",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V14",
+      "check": "G12 anonymous GET /api/telemetry → 401",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V14",
+      "check": "test reset without X-Test-Key → 403",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V14",
+      "check": "test reset with wrong X-Test-Key → 403",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V14",
+      "check": "test dispatcher without X-Test-Key → 403",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V15",
+      "check": "V15 30 items all OK within 60 s",
+      "ok": true,
+      "detail": "1.07s"
+    },
+    {
+      "section": "V15",
+      "check": "V15 /api/telemetry has 2 upstreams, both count > 0, sum == 30",
+      "ok": true,
+      "detail": "[('172.21.0.3:8000', 14, 'up'), ('172.21.0.4:8000', 16, 'up')]"
+    },
+    {
+      "section": "V15",
+      "check": "/telemetry page: 2 upstream-row with data-count > 0",
+      "ok": true,
+      "detail": "[14, 16]"
+    },
+    {
+      "section": "V15",
+      "check": "item data-upstream ⊆ telemetry upstreams",
+      "ok": true,
+      "detail": "({'172.21.0.4:8000', '172.21.0.3:8000'}, {'172.21.0.3:8000', '172.21.0.4:8000'})"
+    },
+    {
+      "section": "V15",
+      "check": "logs/nginx_access.log: 9-field hw format ending with tag & ≥ 2 distinct upstreams",
+      "ok": true,
+      "detail": "lines=30 addrs=['172.21.0.3:8000', '172.21.0.4:8000']"
+    },
+    {
+      "section": "V15",
+      "check": "NGINX rejects /v1/models without Bearer key → 401",
+      "ok": true,
+      "detail": "401"
+    },
+    {
+      "section": "V16",
+      "check": "V16 warmup 4 items accepted",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V16",
+      "check": "V16 mock-ai-1 stopped: 20/20 items OK, 0 ERROR",
+      "ok": true,
+      "detail": "3.7s ok=20 err=0"
+    },
+    {
+      "section": "V16",
+      "check": "V16 /api/telemetry shows 1 down and 1 up upstream",
+      "ok": true,
+      "detail": "[('172.21.0.3:8000', 22, 'up'), ('172.21.0.4:8000', 2, 'down')]"
+    },
+    {
+      "section": "V16",
+      "check": "V16 /telemetry page renders data-state=down and data-state=up",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V17",
+      "check": "V17 web healthy with BUG_MODE=1",
+      "ok": true,
+      "detail": "1.0s"
+    },
+    {
+      "section": "V17",
+      "check": "V17 BUG-01 (R1): f80 → WARN (should be OK), f79=WARN, f81=OK",
+      "ok": true,
+      "detail": "{'shirt.jpg': 'OK', 'kP_f90_d100.jpg': 'WARN', 'kA_f90_d20.jpg': 'OK', 'kA_f81_d100.jpg': 'OK', 'kA_f80_d100.jpg': 'WARN', 'kA_f79_d100.jpg': 'WARN'}"
+    },
+    {
+      "section": "V17",
+      "check": "V17 non-bug rules (R2 d20, R3 kP, default) still correct",
+      "ok": true,
+      "detail": "{'shirt.jpg': 'OK', 'kP_f90_d100.jpg': 'WARN', 'kA_f90_d20.jpg': 'OK', 'kA_f81_d100.jpg': 'OK', 'kA_f80_d100.jpg': 'WARN', 'kA_f79_d100.jpg': 'WARN'}"
+    },
+    {
+      "section": "V17",
+      "check": "V17 BUG-02 (R4): 50x80 → INVALID (should be OK), 49=INVALID, 51=OK",
+      "ok": true,
+      "detail": "{51: 'OK', 50: 'INVALID', 49: 'INVALID'}"
+    },
+    {
+      "section": "V17",
+      "check": "V17 BUG-03 (G6): P+n=201 → 201 Created (should be 429), P+n=202 → 429 RA=60",
+      "ok": true,
+      "detail": "r201=201 r202=429 RA=60"
+    },
+    {
+      "section": "V17",
+      "check": "V17 no BUG_MODE hint on /login",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "V17",
+      "check": "V17 restored BUG_MODE=0: f80=OK · 50x80=OK · P+n=201 → 429 RA=60",
+      "ok": true,
+      "detail": "hs=1.0s m={'kA_f90_d100.jpg': 'OK', 'kA_f80_d100.jpg': 'OK'} r201=429 RA=60"
+    }
+  ],
+  "duration_s": 87.9,
+  "finished_utc": "2026-12-21T14:42:42Z"
+}
