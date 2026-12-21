@@ -1,0 +1,14 @@
+.env
+**/.env
+!**/.env.example
+node_modules/
+.next/
+weights/
+*.pt
+*.safetensors
+adapter/
+hidden_eval/
+*state.json
+!hw/agent-team/state.json
+__pycache__/
+.venv/
