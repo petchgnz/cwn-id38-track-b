@@ -1,0 +1,19 @@
+{
+  "name": "shopsnap-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright E2E และ Vitest Unit Test สำหรับ ShopSnap (ระยะ D)",
+  "scripts": {
+    "fixtures": "python3 fixtures/make.py fixtures/out",
+    "test": "playwright test",
+    "test:list": "playwright test --list",
+    "test:unit": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.2"
+  }
+}

@@ -1,0 +1,193 @@
+npm notice run shopsnap-e2e@1.0.0 npx
+npm notice run 'playwright' test --reporter=list,json --output=test-results/run2
+
+Running 61 tests using 1 worker
+
+  ✓   1 [chromium] › tests/01-auth.spec.ts:22:3 › 5.1 เข้าสู่ระบบและสิทธิ์ › TC-AUTH-1 ล็อกอิน 4 บัญชี เปิดหน้าที่มีสิทธิ์ และออกจากระบบได้ทุกบทบาท (2.2s)
+  ✓   2 [chromium] › tests/01-auth.spec.ts:93:3 › 5.1 เข้าสู่ระบบและสิทธิ์ › TC-AUTH-2 รหัสผ่านผิดและผู้ใช้ไม่มีจริงเข้าไม่ได้และได้ข้อความ error เดียวกัน (483ms)
+  ✓   3 [chromium] › tests/01-auth.spec.ts:128:3 › 5.1 เข้าสู่ระบบและสิทธิ์ › TC-AUTH-3 ไม่ล็อกอินเข้า 4 หน้าและยิง API 6 เส้นทางไม่ได้ ไม่มีรายการถูกบันทึก (444ms)
+  ✓   4 [chromium] › tests/01-auth.spec.ts:166:3 › 5.1 เข้าสู่ระบบและสิทธิ์ › TC-G12-1 แยกข้อมูลตามร้าน (staff1/staff2) และผู้ตรวจทานเห็นทุกร้านพร้อมปุ่มแก้ผล (3.7s)
+  ✓   5 [chromium] › tests/01-auth.spec.ts:221:3 › 5.1 เข้าสู่ระบบและสิทธิ์ › TC-G12-2 ตารางสิทธิ์ 4 บัญชี × 4 หน้า (16 ช่อง) ตรงตามบทบาททุกช่อง (2.0s)
+  ✓   6 [chromium] › tests/01-auth.spec.ts:300:3 › 5.1 เข้าสู่ระบบและสิทธิ์ › TC-G12-3 สิทธิ์ระดับ API ทุกบทบาท (403 เมื่อไม่มีสิทธิ์ · 200 สำหรับตัวควบคุม) (1.7s)
+  ✓   7 [chromium] › tests/02-system.spec.ts:16:3 › 5.2 ระบบและ API ทดสอบ › TC-SYS-1 ตรวจ /api/health, ความปลอดภัย API ทดสอบ, reset และหยุด/เปิด Dispatcher (7.9s)
+  ✘   8 [chromium] › tests/02-system.spec.ts:81:3 › 5.2 ระบบและ API ทดสอบ › TC-SYS-2 ตรวจ build-stamp ครบทั้ง 5 หน้า (tag, mode, commit hex, เวลา UTC ≤ 300 s) (1.5s)
+  ✓   9 [chromium] › tests/03-queue-retry-cap.spec.ts:23:3 › 5.3 ส่งชุด คิว ลองซ้ำ และเพดาน › TC-G1-1 ขนาดชุดนอกช่วง (0 ไฟล์ผ่าน UI/API และ 31 ไฟล์) ปฏิเสธทั้งชุดและไม่บันทึก (740ms)
+  ✓  10 [chromium] › tests/03-queue-retry-cap.spec.ts:66:3 › 5.3 ส่งชุด คิว ลองซ้ำ และเพดาน › TC-G1-2 ขนาดชุดค่าขอบรับได้ (1 · 29 · 30) ครบ 60 รายการ seq 1–60 ไม่ซ้ำไม่ขาด และจบใน 60 s (5.7s)
+  ✓  11 [chromium] › tests/03-queue-retry-cap.spec.ts:110:3 › 5.3 ส่งชุด คิว ลองซ้ำ และเพดาน › TC-G2-1 ขนาดไฟล์ PNG ค่าขอบรับได้ (5,242,879 และ 5,242,880 ไบต์) ผ่านและอ่าน S=60 ได้จริง (2.5s)
+  ✓  12 [chromium] › tests/03-queue-retry-cap.spec.ts:148:3 › 5.3 ส่งชุด คิว ลองซ้ำ และเพดาน › TC-G2-2 ไฟล์เกิน 5 MB และไฟล์ผิดชนิด (magic bytes ไม่ใช่ JPG/PNG) ปฏิเสธทั้งชุดและไม่บันทึก (1.3s)
+  ✓  13 [chromium] › tests/03-queue-retry-cap.spec.ts:172:3 › 5.3 ส่งชุด คิว ลองซ้ำ และเพดาน › TC-G3-1 งานด่วนค่าขอบ 4 · 5 รับและ 6 ปฏิเสธทั้งชุด พร้อมตรวจ data-urgent (2.2s)
+  ✓  14 [chromium] › tests/03-queue-retry-cap.spec.ts:224:3 › 5.3 ส่งชุด คิว ลองซ้ำ และเพดาน › TC-G4-1 ลำดับการหยิบ 4 : 1 (ปกติ 10 + ด่วน 5 + ด่วน 5) ตรงตาม data-seq 1–20 (3.1s)
+  ✓  15 [chromium] › tests/03-queue-retry-cap.spec.ts:315:3 › 5.3 ส่งชุด คิว ลองซ้ำ และเพดาน › TC-G4-2 ไม่มีปกติรอ หยิบด่วนติดกันเกิน 4 ได้ตามลำดับที่รับ (seq 1–6) (1.8s)
+  ✓  16 [chromium] › tests/03-queue-retry-cap.spec.ts:371:3 › 5.3 ส่งชุด คิว ลองซ้ำ และเพดาน › TC-G5-1 ลองซ้ำ 3 ครั้ง: good (1), fail2 (3→OK), poison (3→ERROR) และล็อก NGINX เพิ่ม 7 บรรทัด (9.9s)
+  ✓  17 [chromium] › tests/03-queue-retry-cap.spec.ts:423:3 › 5.3 ส่งชุด คิว ลองซ้ำ และเพดาน › TC-ERR-1 รายการ poison หยุดที่ 3 ครั้ง (ไม่มีครั้งที่ 4) และส่งไฟล์เดิมซ้ำเป็นชุดใหม่ได้ (12.8s)
+  ✓  18 [chromium] › tests/03-queue-retry-cap.spec.ts:480:3 › 5.3 ส่งชุด คิว ลองซ้ำ และเพดาน › TC-ERR-2 รายการ fail2 สำเร็จครั้งที่ 3 และ data-request-id / data-upstream ตรงกับบรรทัด 200 ใน NGINX log (4.1s)
+  ✓  19 [chromium] › tests/03-queue-retry-cap.spec.ts:520:3 › 5.3 ส่งชุด คิว ลองซ้ำ และเพดาน › TC-G6-1 เพดานคิว 200: 199/200 รับ · 201 ได้ 429 Retry-After 60 · ด่วนไม่นับใน P · นับรวมทั้ง U1+U2 (3.1s)
+  ✓  20 [chromium] › tests/03-queue-retry-cap.spec.ts:590:3 › 5.3 ส่งชุด คิว ลองซ้ำ และเพดาน › TC-G6-2 ค่าขอบ Retry-After (208→60 · 209→120) และกลับมารับได้เมื่อเปิด Dispatcher จนคิวว่าง (8.5s)
+  ✓  21 [chromium] › tests/04-rules-r1-r2.spec.ts:23:5 › 5.4 สถานะของรายการ (R1 และ R2) › TC-R1-1 R1 เส้น 50 ต่ำกว่า (conf=49 → ALERT) (1.6s)
+  ✓  22 [chromium] › tests/04-rules-r1-r2.spec.ts:23:5 › 5.4 สถานะของรายการ (R1 และ R2) › TC-R1-2 R1 เส้น 50 เท่ากับ (conf=50 → WARN) (1.6s)
+  ✓  23 [chromium] › tests/04-rules-r1-r2.spec.ts:23:5 › 5.4 สถานะของรายการ (R1 และ R2) › TC-R1-3 R1 เส้น 50 สูงกว่า (conf=51 → WARN) (1.6s)
+  ✓  24 [chromium] › tests/04-rules-r1-r2.spec.ts:23:5 › 5.4 สถานะของรายการ (R1 และ R2) › TC-R1-4 R1 เส้น 80 ต่ำกว่า (conf=79 → WARN) (1.6s)
+  ✓  25 [chromium] › tests/04-rules-r1-r2.spec.ts:23:5 › 5.4 สถานะของรายการ (R1 และ R2) › TC-R1-5 R1 เส้น 80 เท่ากับ (conf=80 → OK) (1.5s)
+  ✓  26 [chromium] › tests/04-rules-r1-r2.spec.ts:23:5 › 5.4 สถานะของรายการ (R1 และ R2) › TC-R1-6 R1 เส้น 80 สูงกว่า (conf=81 → OK) (1.7s)
+  ✓  27 [chromium] › tests/04-rules-r1-r2.spec.ts:30:3 › 5.4 สถานะของรายการ (R1 และ R2) › TC-R1-7 R1 ค่าสุดขั้ว (conf=0 → ALERT และ conf=100 → OK) (1.6s)
+  ✓  28 [chromium] › tests/04-rules-r1-r2.spec.ts:63:5 › 5.4 สถานะของรายการ (R1 และ R2) › TC-R2-1 R2 เส้น 20 ต่ำกว่า (L=19 → WARN) (1.6s)
+  ✓  29 [chromium] › tests/04-rules-r1-r2.spec.ts:63:5 › 5.4 สถานะของรายการ (R1 และ R2) › TC-R2-2 R2 เส้น 20 เท่ากับ (L=20 → OK) (1.6s)
+  ✓  30 [chromium] › tests/04-rules-r1-r2.spec.ts:63:5 › 5.4 สถานะของรายการ (R1 และ R2) › TC-R2-3 R2 เส้น 20 สูงกว่า (L=21 → OK) (1.6s)
+  ✓  31 [chromium] › tests/04-rules-r1-r2.spec.ts:63:5 › 5.4 สถานะของรายการ (R1 และ R2) › TC-R2-4 R2 เส้น 200 ต่ำกว่า (L=199 → OK) (1.5s)
+  ✓  32 [chromium] › tests/04-rules-r1-r2.spec.ts:63:5 › 5.4 สถานะของรายการ (R1 และ R2) › TC-R2-5 R2 เส้น 200 เท่ากับ (L=200 → OK) (1.5s)
+  ✓  33 [chromium] › tests/04-rules-r1-r2.spec.ts:63:5 › 5.4 สถานะของรายการ (R1 และ R2) › TC-R2-6 R2 เส้น 200 สูงกว่า (L=201 → WARN) (1.6s)
+  ✓  34 [chromium] › tests/tc-part2-04-rules-r3-r4-pri-mock.spec.ts:46:5 › 5.4 สถานะของรายการ (R3 · R4 · G7 ลำดับสถานะ · Mock · Answer) › TC-R3-1 R3 หมวด Personal Care → อย่างน้อย WARN (1.6s)
+  ✓  35 [chromium] › tests/tc-part2-04-rules-r3-r4-pri-mock.spec.ts:46:5 › 5.4 สถานะของรายการ (R3 · R4 · G7 ลำดับสถานะ · Mock · Answer) › TC-R3-2 R3 หมวด Apparel → OK (1.6s)
+  ✓  36 [chromium] › tests/tc-part2-04-rules-r3-r4-pri-mock.spec.ts:46:5 › 5.4 สถานะของรายการ (R3 · R4 · G7 ลำดับสถานะ · Mock · Answer) › TC-R3-3 R3 หมวด Accessories → OK (1.7s)
+  ✓  37 [chromium] › tests/tc-part2-04-rules-r3-r4-pri-mock.spec.ts:46:5 › 5.4 สถานะของรายการ (R3 · R4 · G7 ลำดับสถานะ · Mock · Answer) › TC-R3-4 R3 หมวด Footwear → OK (1.6s)
+  ✓  38 [chromium] › tests/tc-part2-04-rules-r3-r4-pri-mock.spec.ts:104:5 › 5.4 สถานะของรายการ (R3 · R4 · G7 ลำดับสถานะ · Mock · Answer) › TC-R4-1 R4 ค่าขอบต่ำกว่า (49×80 → S=49 → INVALID) (1.7s)
+  ✓  39 [chromium] › tests/tc-part2-04-rules-r3-r4-pri-mock.spec.ts:104:5 › 5.4 สถานะของรายการ (R3 · R4 · G7 ลำดับสถานะ · Mock · Answer) › TC-R4-2 R4 ค่าขอบเท่ากับ (50×80 → S=50 → OK) (1.6s)
+  ✓  40 [chromium] › tests/tc-part2-04-rules-r3-r4-pri-mock.spec.ts:104:5 › 5.4 สถานะของรายการ (R3 · R4 · G7 ลำดับสถานะ · Mock · Answer) › TC-R4-3 R4 ค่าขอบสูงกว่า (51×80 → S=51 → OK) (1.7s)
+  ✓  41 [chromium] › tests/tc-part2-04-rules-r3-r4-pri-mock.spec.ts:104:5 › 5.4 สถานะของรายการ (R3 · R4 · G7 ลำดับสถานะ · Mock · Answer) › TC-R4-4 R4 แนวนอน 80×49 (ใช้ด้านสั้น S=49 ไม่ใช่ความกว้าง → INVALID) (1.6s)
+  ✓  42 [chromium] › tests/tc-part2-04-rules-r3-r4-pri-mock.spec.ts:119:3 › 5.4 สถานะของรายการ (R3 · R4 · G7 ลำดับสถานะ · Mock · Answer) › TC-PRI-1 G7 ชนกัน R1 ALERT (conf=40) + R3 WARN (Personal Care) → ALERT (1.6s)
+  ✓  43 [chromium] › tests/tc-part2-04-rules-r3-r4-pri-mock.spec.ts:130:3 › 5.4 สถานะของรายการ (R3 · R4 · G7 ลำดับสถานะ · Mock · Answer) › TC-PRI-2 G7 ชนกัน R4 INVALID (49×80) + R1 ALERT (conf=40) → INVALID (1.6s)
+  ✓  44 [chromium] › tests/tc-part2-04-rules-r3-r4-pri-mock.spec.ts:142:3 › 5.4 สถานะของรายการ (R3 · R4 · G7 ลำดับสถานะ · Mock · Answer) › TC-PRI-3 G7 ชนกัน R2 WARN (L=19) + R3 WARN (Personal Care) → ยังเป็น WARN ไม่ยกระดับ (1.6s)
+  ✓  45 [chromium] › tests/tc-part2-04-rules-r3-r4-pri-mock.spec.ts:154:3 › 5.4 สถานะของรายการ (R3 · R4 · G7 ลำดับสถานะ · Mock · Answer) › TC-MOCK-1 ชื่อไฟล์นอกรูปแบบ (shirt.jpg) ใช้ค่าตั้งต้น kA_f90_d100 → OK (1.7s)
+  ✓  46 [chromium] › tests/tc-part2-04-rules-r3-r4-pri-mock.spec.ts:166:3 › 5.4 สถานะของรายการ (R3 · R4 · G7 ลำดับสถานะ · Mock · Answer) › TC-MOCK-2 ชื่อไฟล์มีข้อความต่อท้าย (_a) ไม่กระทบการแปลงผล → OK (conf=80) (1.6s)
+  ✓  47 [chromium] › tests/tc-part2-04-rules-r3-r4-pri-mock.spec.ts:177:3 › 5.4 สถานะของรายการ (R3 · R4 · G7 ลำดับสถานะ · Mock · Answer) › TC-MOCK-3 ภาพ PNG (kC_f79_d100.png) รับได้ตาม G2 → Accessories, conf=79 → WARN (1.6s)
+  ✓  48 [chromium] › tests/tc-part2-04-rules-r3-r4-pri-mock.spec.ts:188:3 › 5.4 สถานะของรายการ (R3 · R4 · G7 ลำดับสถานะ · Mock · Answer) › TC-ANS-1 ตรวจ answer ครบทุกช่อง (Personal Care, Unisex, Black, conf=73, desc_len=150) และแสดงในแถว (1.6s)
+  ✓  49 [chromium] › tests/tc-part2-05-results-override.spec.ts:15:3 › 5.5 หน้าผลและการแก้ผล › TC-RES-1 หน้า /results แสดงครบ 301 รายการในหน้าเดียว เรียงใหม่อยู่บน (staff1 และ reviewer1) (17.4s)
+  ✓  50 [chromium] › tests/tc-part2-05-results-override.spec.ts:79:3 › 5.5 หน้าผลและการแก้ผล › TC-G8-1 แก้ผลผ่านหน้า UI ที่ค่าขอบความยาวเหตุผลหลัง trim: 9 ปฏิเสธ · 10 และ 11 รับ (4.2s)
+  ✓  51 [chromium] › tests/tc-part2-05-results-override.spec.ts:169:3 › 5.5 หน้าผลและการแก้ผล › TC-G8-2 ตรวจ API override ฝั่ง server นับ Unicode code point หลัง trim และคง data-original-status เมื่อแก้ซ้ำ (7.0s)
+  ✓  52 [chromium] › tests/tc-part2-06-report-csv.spec.ts:50:3 › 5.6 รายงานรายวันและ CSV › TC-G9-1 อัตราปกติ NA (ตัวหาร 0 + CSV) → 100.0 none → 50.0 red (6.6s)
+  ✓  53 [chromium] › tests/tc-part2-06-report-csv.spec.ts:129:3 › 5.6 รายงานรายวันและ CSV › TC-G9-2 สูตรอัตราปกติรวม ALERT ไม่นับ INVALID/ERROR และปัดครึ่งขึ้น 31.25 → 31.3 (4.8s)
+  ✓  54 [chromium] › tests/tc-part2-06-report-csv.spec.ts:168:3 › 5.6 รายงานรายวันและ CSV › TC-G9-3 วันเริ่มต้นของ /report และ report_date ตาม Asia/Bangkok และเลือกเมื่อวานไม่นับวันนี้ (1.9s)
+  ✓  55 [chromium] › tests/tc-part2-06-report-csv.spec.ts:221:3 › 5.6 รายงานรายวันและ CSV › TC-G10-1 เส้นแดงค่าขอบต่ำกว่า: 146 OK / 49 WARN (146/195 = 74.9) → red (7.3s)
+  ✓  56 [chromium] › tests/tc-part2-06-report-csv.spec.ts:252:3 › 5.6 รายงานรายวันและ CSV › TC-G10-2 เส้นแดงค่าขอบเท่ากับ 75.0 none และเปลี่ยนเป็น 50.0 red หลังผู้ตรวจทานแก้ผล (3.2s)
+  ✓  57 [chromium] › tests/tc-part2-06-report-csv.spec.ts:305:3 › 5.6 รายงานรายวันและ CSV › TC-G10-3 เส้นแดงค่าขอบสูงกว่า: 148 OK / 49 WARN (148/197 = 75.1) → none (10.0s)
+  ✓  58 [chromium] › tests/tc-part2-06-report-csv.spec.ts:336:3 › 5.6 รายงานรายวันและ CSV › TC-G11-1 ส่งออก CSV ครบหัวคอลัมน์และตัวเลขตรง report-row ทั้ง U1 และ U2 (5.4s)
+  ✓  59 [chromium] › tests/tc-part2-07-telemetry-sec.spec.ts:48:3 › 5.7 Telemetry · Load balance · Failover · API key › TC-TEL-1 ส่ง 30 รายการกระจาย 2 upstream (least_conn) ตรงทั้ง /telemetry, /results และ nginx_access.log (3.4s)
+ Container shopsnap-mock-ai-1-1 Stopping 
+ Container shopsnap-mock-ai-1-1 Stopped 
+ Container shopsnap-mock-ai-1-1 Starting 
+ Container shopsnap-mock-ai-1-1 Started 
+  ✓  60 [chromium] › tests/tc-part2-07-telemetry-sec.spec.ts:129:3 › 5.7 Telemetry · Load balance · Failover · API key › TC-TEL-2 หยุด mock-ai-1 แล้วส่ง 20 รายการต้อง failover ไม่เกิด ERROR และเปิดคืนจน state=up ใน finally (1.1m)
+  ✓  61 [chromium] › tests/tc-part2-07-telemetry-sec.spec.ts:241:3 › 5.7 Telemetry · Load balance · Failover · API key › TC-SEC-1 NGINX ปฏิเสธคำขอไม่มี/ผิด API key ด้วย 401 ไม่ส่งต่อ upstream และไม่กระทบ /telemetry (2.7s)
+
+
+  1) [chromium] › tests/02-system.spec.ts:81:3 › 5.2 ระบบและ API ทดสอบ › TC-SYS-2 ตรวจ build-stamp ครบทั้ง 5 หน้า (tag, mode, commit hex, เวลา UTC ≤ 300 s) 
+
+    Error: /login: commit สั้นต้องตรง /[0-9a-f]{7,12}/ (ข้อความจริง: "hw-38b-efupa7 · mock · dev · 2026-12-22T03:41:07Z UTC")
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /\b[0-9a-f]{7,12}\b/
+    Received string:  " · mock · dev ·  UTC"
+
+      113 |           `${label}: commit สั้นต้องตรง /[0-9a-f]{7,12}/ (ข้อความจริง: "${text}")`,
+      114 |         )
+    > 115 |         .toMatch(/\b[0-9a-f]{7,12}\b/);
+          |          ^
+      116 |     };
+      117 |
+      118 |     // 1. /login (ไม่ล็อกอิน)
+        at assertStamp (/workspace/plans/shopsnap-d/app/hw/test/e2e/tests/02-system.spec.ts:115:10)
+        at /workspace/plans/shopsnap-d/app/hw/test/e2e/tests/02-system.spec.ts:120:5
+
+    Error: /submit: commit สั้นต้องตรง /[0-9a-f]{7,12}/ (ข้อความจริง: "hw-38b-efupa7 · mock · dev · 2026-12-22T03:41:08Z UTC")
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /\b[0-9a-f]{7,12}\b/
+    Received string:  " · mock · dev ·  UTC"
+
+      113 |           `${label}: commit สั้นต้องตรง /[0-9a-f]{7,12}/ (ข้อความจริง: "${text}")`,
+      114 |         )
+    > 115 |         .toMatch(/\b[0-9a-f]{7,12}\b/);
+          |          ^
+      116 |     };
+      117 |
+      118 |     // 1. /login (ไม่ล็อกอิน)
+        at assertStamp (/workspace/plans/shopsnap-d/app/hw/test/e2e/tests/02-system.spec.ts:115:10)
+        at /workspace/plans/shopsnap-d/app/hw/test/e2e/tests/02-system.spec.ts:125:5
+
+    Error: /results: commit สั้นต้องตรง /[0-9a-f]{7,12}/ (ข้อความจริง: "hw-38b-efupa7 · mock · dev · 2026-12-22T03:41:08Z UTC")
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /\b[0-9a-f]{7,12}\b/
+    Received string:  " · mock · dev ·  UTC"
+
+      113 |           `${label}: commit สั้นต้องตรง /[0-9a-f]{7,12}/ (ข้อความจริง: "${text}")`,
+      114 |         )
+    > 115 |         .toMatch(/\b[0-9a-f]{7,12}\b/);
+          |          ^
+      116 |     };
+      117 |
+      118 |     // 1. /login (ไม่ล็อกอิน)
+        at assertStamp (/workspace/plans/shopsnap-d/app/hw/test/e2e/tests/02-system.spec.ts:115:10)
+        at /workspace/plans/shopsnap-d/app/hw/test/e2e/tests/02-system.spec.ts:127:5
+
+    Error: /report: commit สั้นต้องตรง /[0-9a-f]{7,12}/ (ข้อความจริง: "hw-38b-efupa7 · mock · dev · 2026-12-22T03:41:08Z UTC")
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /\b[0-9a-f]{7,12}\b/
+    Received string:  " · mock · dev ·  UTC"
+
+      113 |           `${label}: commit สั้นต้องตรง /[0-9a-f]{7,12}/ (ข้อความจริง: "${text}")`,
+      114 |         )
+    > 115 |         .toMatch(/\b[0-9a-f]{7,12}\b/);
+          |          ^
+      116 |     };
+      117 |
+      118 |     // 1. /login (ไม่ล็อกอิน)
+        at assertStamp (/workspace/plans/shopsnap-d/app/hw/test/e2e/tests/02-system.spec.ts:115:10)
+        at /workspace/plans/shopsnap-d/app/hw/test/e2e/tests/02-system.spec.ts:133:7
+
+    Error: /telemetry: commit สั้นต้องตรง /[0-9a-f]{7,12}/ (ข้อความจริง: "hw-38b-efupa7 · mock · dev · 2026-12-22T03:41:09Z UTC")
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /\b[0-9a-f]{7,12}\b/
+    Received string:  " · mock · dev ·  UTC"
+
+      113 |           `${label}: commit สั้นต้องตรง /[0-9a-f]{7,12}/ (ข้อความจริง: "${text}")`,
+      114 |         )
+    > 115 |         .toMatch(/\b[0-9a-f]{7,12}\b/);
+          |          ^
+      116 |     };
+      117 |
+      118 |     // 1. /login (ไม่ล็อกอิน)
+        at assertStamp (/workspace/plans/shopsnap-d/app/hw/test/e2e/tests/02-system.spec.ts:115:10)
+        at /workspace/plans/shopsnap-d/app/hw/test/e2e/tests/02-system.spec.ts:142:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/run2/02-system-5-2-ระบบและ-API--5da02-ommit-hex-เวลา-UTC-≤-300-s--chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/run2/02-system-5-2-ระบบและ-API--5da02-ommit-hex-เวลา-UTC-≤-300-s--chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/run2/02-system-5-2-ระบบและ-API--5da02-ommit-hex-เวลา-UTC-≤-300-s--chromium/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #4: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/run2/02-system-5-2-ระบบและ-API--5da02-ommit-hex-เวลา-UTC-≤-300-s--chromium/test-failed-3.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/run2/02-system-5-2-ระบบและ-API--5da02-ommit-hex-เวลา-UTC-≤-300-s--chromium/error-context.md
+
+    attachment #6: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/run2/02-system-5-2-ระบบและ-API--5da02-ommit-hex-เวลา-UTC-≤-300-s--chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/run2/02-system-5-2-ระบบและ-API--5da02-ommit-hex-เวลา-UTC-≤-300-s--chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests/02-system.spec.ts:81:3 › 5.2 ระบบและ API ทดสอบ › TC-SYS-2 ตรวจ build-stamp ครบทั้ง 5 หน้า (tag, mode, commit hex, เวลา UTC ≤ 300 s) 
+  60 passed (4.4m)
+
+real	4m22.363s
+user	0m49.046s
+sys	0m25.346s
+EXIT=1

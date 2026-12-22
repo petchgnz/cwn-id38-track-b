@@ -1,0 +1,131 @@
+{
+ "name": "shopsnap-d",
+ "goal": "ระยะ D (ทดสอบ) ของการบ้านข้อ 4 ShopSnap: Charter · สำรวจ · Test Plan · ตรวจไขว้ · Playwright + GIF · รายงาน · Bug hunt",
+ "blocks": [
+  {
+   "id": "D01",
+   "title": "Test Charter ≥ 4 ใบ",
+   "size": "S",
+   "depends_on": [],
+   "skill": "yolo",
+   "difficulty": 2,
+   "output": "hw/test/CHARTERS.md",
+   "done": "hw/test/CHARTERS.md มี Charter ≥ 4 ใบ แต่ละใบมี ภารกิจ (Explore … With … To discover …) · ขอบเขต · เวลา · ความเสี่ยงที่มุ่งหา · ผูกกับ FR/BR",
+   "detail": "เขียน hw/test/CHARTERS.md ≥ 4 ใบ ครอบคลุม: สิทธิ์ 3 บทบาทและการเข้าถึงหน้า · การส่งงาน/ชุดด่วนและคิว · ค่าขอบของกติกาสถานะ R1–R4 และ G-rules · หน้าผลลัพธ์/override/report/telemetry · โฟลเดอร์งานคือ repo ของข้อนี้ (cwd) · เว็บโหมดจำลองเปิดรออยู่แล้วที่ http://127.0.0.1:3431 (ผู้ใช้ทดสอบ: ดู hw/docs/TEST-DATA.md รหัสผ่าน Hw-test-pass · reset ข้อมูลด้วย POST /api/test/reset หัวข้อ X-Test-Key: hw-test-key) · โจทย์อยู่ที่ /workspace/plans/shopsnap-d/ref/PROBLEM.md (หัวข้อ 9 = Test Case ขั้นต่ำ) และกติการะยะ D ใน /workspace/plans/shopsnap-d/ref/HOMEWORK-README.md (ตาราง D1–D5 และเกณฑ์คะแนน D) · ตัวอย่างรูปแบบไฟล์อยู่ใน /workspace/plans/shopsnap-d/ref/examples/ · ข้อกำหนด: FR/BR อยู่ใน hw/docs/REQUIREMENTS.md · User Story ใน hw/docs/USER-STORIES.md · DESIGN ใน hw/docs/DESIGN.md · ห้ามเปิดหรือค้นไฟล์ชื่อ BUGS-SECRET.md เด็ดขาด (กติกา D5) · ห้ามแก้โค้ดเว็บใน hw/app/ · ห้ามใส่ key/token จริงในไฟล์ใด · เขียนเอกสารเป็นภาษาไทย · ตอบสั้นว่าสร้าง/แก้ไฟล์อะไร",
+   "timeout": 1500
+  },
+  {
+   "id": "D02",
+   "title": "สำรวจเว็บด้วย playwright-cli ตาม Charter",
+   "size": "M",
+   "depends_on": [
+    "D01"
+   ],
+   "skill": "ayolo",
+   "difficulty": 3,
+   "output": "hw/test/EXPLORATION.md",
+   "done": "hw/test/EXPLORATION.md มีหัวข้อของทุก Charter และแต่ละข้อเขียน 'ผลที่คาด' ก่อน 'ผลที่พบ' พร้อมคำสั่ง playwright-cli ที่ใช้จริง และสิ่งผิดปกติที่พบ (ถ้ามี)",
+   "detail": "ติดตั้งถ้ายังไม่มี: npm install -g @playwright/cli@latest · ใช้ session ของตัวเอง (playwright-cli -s=<charter> open <url>) สำรวจตามทุก Charter ใน hw/test/CHARTERS.md · ห้ามรัน npx playwright test · บันทึกลง hw/test/EXPLORATION.md รูปแบบ ผลที่คาด → ผลที่พบ → สรุป · ลบโฟลเดอร์ .playwright-cli/ เมื่อเสร็จ · สั่ง playwright-cli close-all · โฟลเดอร์งานคือ repo ของข้อนี้ (cwd) · เว็บโหมดจำลองเปิดรออยู่แล้วที่ http://127.0.0.1:3431 (ผู้ใช้ทดสอบ: ดู hw/docs/TEST-DATA.md รหัสผ่าน Hw-test-pass · reset ข้อมูลด้วย POST /api/test/reset หัวข้อ X-Test-Key: hw-test-key) · โจทย์อยู่ที่ /workspace/plans/shopsnap-d/ref/PROBLEM.md (หัวข้อ 9 = Test Case ขั้นต่ำ) และกติการะยะ D ใน /workspace/plans/shopsnap-d/ref/HOMEWORK-README.md (ตาราง D1–D5 และเกณฑ์คะแนน D) · ตัวอย่างรูปแบบไฟล์อยู่ใน /workspace/plans/shopsnap-d/ref/examples/ · ข้อกำหนด: FR/BR อยู่ใน hw/docs/REQUIREMENTS.md · User Story ใน hw/docs/USER-STORIES.md · DESIGN ใน hw/docs/DESIGN.md · ห้ามเปิดหรือค้นไฟล์ชื่อ BUGS-SECRET.md เด็ดขาด (กติกา D5) · ห้ามแก้โค้ดเว็บใน hw/app/ · ห้ามใส่ key/token จริงในไฟล์ใด · เขียนเอกสารเป็นภาษาไทย · ตอบสั้นว่าสร้าง/แก้ไฟล์อะไร",
+   "timeout": 3600
+  },
+  {
+   "id": "D03",
+   "title": "Test Plan ≥ 30 Test Case + Traceability + Exit Criteria",
+   "size": "L",
+   "depends_on": [
+    "D02"
+   ],
+   "skill": "yolo",
+   "difficulty": 4,
+   "output": "hw/test/TEST-PLAN.md",
+   "done": "hw/test/TEST-PLAN.md มี Test Case รหัส TC-xx ≥ 30 ข้อ (แต่ละข้อ: ขั้นตอน · ข้อมูล · ผลที่คาด · FR/BR ที่ผูก) · มีทุก Test Case ขั้นต่ำของหัวข้อ 9 ในโจทย์ (ระบุว่า TC ไหนตรงข้อไหน) · ตาราง Traceability ที่ทุก FR และทุก BR (G1–G12, R1–R4) มี TC ≥ 1 · Exit Criteria เป็นตัวเลข ≥ 2 ข้อ (เช่น ผ่าน ≥ 95% และ Must ผ่าน 100%)",
+   "detail": "อ่าน CHARTERS.md, EXPLORATION.md และเอกสาร hw/docs แล้วเขียน hw/test/TEST-PLAN.md · Test Case ต้องรันอัตโนมัติด้วย Playwright ได้จริงกับเว็บโหมดจำลอง (ใช้ data-testid ที่มีจริง) · โฟลเดอร์งานคือ repo ของข้อนี้ (cwd) · เว็บโหมดจำลองเปิดรออยู่แล้วที่ http://127.0.0.1:3431 (ผู้ใช้ทดสอบ: ดู hw/docs/TEST-DATA.md รหัสผ่าน Hw-test-pass · reset ข้อมูลด้วย POST /api/test/reset หัวข้อ X-Test-Key: hw-test-key) · โจทย์อยู่ที่ /workspace/plans/shopsnap-d/ref/PROBLEM.md (หัวข้อ 9 = Test Case ขั้นต่ำ) และกติการะยะ D ใน /workspace/plans/shopsnap-d/ref/HOMEWORK-README.md (ตาราง D1–D5 และเกณฑ์คะแนน D) · ตัวอย่างรูปแบบไฟล์อยู่ใน /workspace/plans/shopsnap-d/ref/examples/ · ข้อกำหนด: FR/BR อยู่ใน hw/docs/REQUIREMENTS.md · User Story ใน hw/docs/USER-STORIES.md · DESIGN ใน hw/docs/DESIGN.md · ห้ามเปิดหรือค้นไฟล์ชื่อ BUGS-SECRET.md เด็ดขาด (กติกา D5) · ห้ามแก้โค้ดเว็บใน hw/app/ · ห้ามใส่ key/token จริงในไฟล์ใด · เขียนเอกสารเป็นภาษาไทย · ตอบสั้นว่าสร้าง/แก้ไฟล์อะไร",
+   "timeout": 3600
+  },
+  {
+   "id": "D04",
+   "title": "ตรวจไขว้ Test Plan โดย CLI อีกค่าย",
+   "size": "S",
+   "depends_on": [
+    "D03"
+   ],
+   "skill": "ayolo",
+   "difficulty": 3,
+   "output": "hw/test/PLAN-REVIEW.md",
+   "done": "hw/test/PLAN-REVIEW.md ระบุผู้ตรวจ (บัญชี ayolo · CLI agy · ค่าย Google) และผู้เขียน Test Plan (Claude) · ตารางข้อค้นพบ แต่ละข้อมี รหัส · ความรุนแรง (สูง/กลาง/ต่ำ) · TC/ส่วนที่เกี่ยว · ข้อเสนอแก้ · คอลัมน์ 'ผลการแก้' เว้นว่างไว้ให้ผู้เขียนเติม",
+   "detail": "ตรวจ hw/test/TEST-PLAN.md เทียบกับโจทย์หัวข้อ 9, REQUIREMENTS.md (FR/BR ครบไหม · ค่าขอบตรงไหม) และ Exit Criteria · ห้ามแก้ TEST-PLAN.md เอง · โฟลเดอร์งานคือ repo ของข้อนี้ (cwd) · เว็บโหมดจำลองเปิดรออยู่แล้วที่ http://127.0.0.1:3431 (ผู้ใช้ทดสอบ: ดู hw/docs/TEST-DATA.md รหัสผ่าน Hw-test-pass · reset ข้อมูลด้วย POST /api/test/reset หัวข้อ X-Test-Key: hw-test-key) · โจทย์อยู่ที่ /workspace/plans/shopsnap-d/ref/PROBLEM.md (หัวข้อ 9 = Test Case ขั้นต่ำ) และกติการะยะ D ใน /workspace/plans/shopsnap-d/ref/HOMEWORK-README.md (ตาราง D1–D5 และเกณฑ์คะแนน D) · ตัวอย่างรูปแบบไฟล์อยู่ใน /workspace/plans/shopsnap-d/ref/examples/ · ข้อกำหนด: FR/BR อยู่ใน hw/docs/REQUIREMENTS.md · User Story ใน hw/docs/USER-STORIES.md · DESIGN ใน hw/docs/DESIGN.md · ห้ามเปิดหรือค้นไฟล์ชื่อ BUGS-SECRET.md เด็ดขาด (กติกา D5) · ห้ามแก้โค้ดเว็บใน hw/app/ · ห้ามใส่ key/token จริงในไฟล์ใด · เขียนเอกสารเป็นภาษาไทย · ตอบสั้นว่าสร้าง/แก้ไฟล์อะไร",
+   "timeout": 1500
+  },
+  {
+   "id": "D05",
+   "title": "แก้ Test Plan ตามข้อรุนแรงสูง",
+   "size": "S",
+   "depends_on": [
+    "D04"
+   ],
+   "skill": "yolo",
+   "difficulty": 2,
+   "output": "hw/test/TEST-PLAN.md",
+   "done": "ทุกข้อความรุนแรงสูงใน PLAN-REVIEW.md มีผลการแก้ (แก้แล้วที่ TC ไหน หรือเหตุผลที่ไม่แก้) และ TEST-PLAN.md ถูกแก้ตามนั้น · ข้อกลาง/ต่ำแก้ตามเหมาะสม",
+   "detail": "แก้ hw/test/TEST-PLAN.md ตาม hw/test/PLAN-REVIEW.md แล้วเติมคอลัมน์ผลการแก้ใน PLAN-REVIEW.md · โฟลเดอร์งานคือ repo ของข้อนี้ (cwd) · เว็บโหมดจำลองเปิดรออยู่แล้วที่ http://127.0.0.1:3431 (ผู้ใช้ทดสอบ: ดู hw/docs/TEST-DATA.md รหัสผ่าน Hw-test-pass · reset ข้อมูลด้วย POST /api/test/reset หัวข้อ X-Test-Key: hw-test-key) · โจทย์อยู่ที่ /workspace/plans/shopsnap-d/ref/PROBLEM.md (หัวข้อ 9 = Test Case ขั้นต่ำ) และกติการะยะ D ใน /workspace/plans/shopsnap-d/ref/HOMEWORK-README.md (ตาราง D1–D5 และเกณฑ์คะแนน D) · ตัวอย่างรูปแบบไฟล์อยู่ใน /workspace/plans/shopsnap-d/ref/examples/ · ข้อกำหนด: FR/BR อยู่ใน hw/docs/REQUIREMENTS.md · User Story ใน hw/docs/USER-STORIES.md · DESIGN ใน hw/docs/DESIGN.md · ห้ามเปิดหรือค้นไฟล์ชื่อ BUGS-SECRET.md เด็ดขาด (กติกา D5) · ห้ามแก้โค้ดเว็บใน hw/app/ · ห้ามใส่ key/token จริงในไฟล์ใด · เขียนเอกสารเป็นภาษาไทย · ตอบสั้นว่าสร้าง/แก้ไฟล์อะไร",
+   "timeout": 1500
+  },
+  {
+   "id": "D06",
+   "title": "Playwright spec ครึ่งแรกของ Test Case",
+   "size": "M",
+   "depends_on": [
+    "D05"
+   ],
+   "skill": "ayolo",
+   "difficulty": 4,
+   "output": "hw/test/e2e/",
+   "done": "hw/test/e2e/ มี package.json · playwright.config.ts (baseURL จาก env BASE_URL ค่าเริ่มต้น http://127.0.0.1:3431 · video: 'on' · workers 1 · outputDir test-results) และไฟล์ spec ของ TC ครึ่งแรกตามลำดับรหัส ชื่อ test ขึ้นต้นด้วยรหัส TC-xx · รันแล้วอย่างน้อยไม่ error จาก syntax",
+   "detail": "เขียน spec ของ TC ครึ่งแรก (เช่น TC-01 ถึงกลาง) ใน hw/test/e2e/ ตาม TEST-PLAN.md · reset ข้อมูลก่อนแต่ละ test ด้วย /api/test/reset · ใช้ data-testid · หนึ่ง test ต่อหนึ่ง TC และใส่รหัส TC ในชื่อ test · ติดตั้ง npm i -D @playwright/test แล้ว npx playwright install chromium · โฟลเดอร์งานคือ repo ของข้อนี้ (cwd) · เว็บโหมดจำลองเปิดรออยู่แล้วที่ http://127.0.0.1:3431 (ผู้ใช้ทดสอบ: ดู hw/docs/TEST-DATA.md รหัสผ่าน Hw-test-pass · reset ข้อมูลด้วย POST /api/test/reset หัวข้อ X-Test-Key: hw-test-key) · โจทย์อยู่ที่ /workspace/plans/shopsnap-d/ref/PROBLEM.md (หัวข้อ 9 = Test Case ขั้นต่ำ) และกติการะยะ D ใน /workspace/plans/shopsnap-d/ref/HOMEWORK-README.md (ตาราง D1–D5 และเกณฑ์คะแนน D) · ตัวอย่างรูปแบบไฟล์อยู่ใน /workspace/plans/shopsnap-d/ref/examples/ · ข้อกำหนด: FR/BR อยู่ใน hw/docs/REQUIREMENTS.md · User Story ใน hw/docs/USER-STORIES.md · DESIGN ใน hw/docs/DESIGN.md · ห้ามเปิดหรือค้นไฟล์ชื่อ BUGS-SECRET.md เด็ดขาด (กติกา D5) · ห้ามแก้โค้ดเว็บใน hw/app/ · ห้ามใส่ key/token จริงในไฟล์ใด · เขียนเอกสารเป็นภาษาไทย · ตอบสั้นว่าสร้าง/แก้ไฟล์อะไร",
+   "timeout": 3600
+  },
+  {
+   "id": "D07",
+   "title": "Playwright spec ครึ่งหลังของ Test Case",
+   "size": "M",
+   "depends_on": [
+    "D05"
+   ],
+   "skill": "ayolo",
+   "difficulty": 4,
+   "output": "hw/test/e2e/",
+   "done": "hw/test/e2e/ มีไฟล์ spec ของ TC ครึ่งหลังทั้งหมด ชื่อ test ขึ้นต้นด้วยรหัส TC-xx · ไม่ชนกับไฟล์ของครึ่งแรก (ตั้งชื่อไฟล์ tc-part2-*.spec.ts)",
+   "detail": "เขียน spec ของ TC ครึ่งหลังใน hw/test/e2e/ (ไฟล์ชื่อ tc-part2-*.spec.ts · ถ้ายังไม่มี playwright.config.ts ให้รอใช้ของครึ่งแรก อย่าสร้างซ้ำ) · โฟลเดอร์งานคือ repo ของข้อนี้ (cwd) · เว็บโหมดจำลองเปิดรออยู่แล้วที่ http://127.0.0.1:3431 (ผู้ใช้ทดสอบ: ดู hw/docs/TEST-DATA.md รหัสผ่าน Hw-test-pass · reset ข้อมูลด้วย POST /api/test/reset หัวข้อ X-Test-Key: hw-test-key) · โจทย์อยู่ที่ /workspace/plans/shopsnap-d/ref/PROBLEM.md (หัวข้อ 9 = Test Case ขั้นต่ำ) และกติการะยะ D ใน /workspace/plans/shopsnap-d/ref/HOMEWORK-README.md (ตาราง D1–D5 และเกณฑ์คะแนน D) · ตัวอย่างรูปแบบไฟล์อยู่ใน /workspace/plans/shopsnap-d/ref/examples/ · ข้อกำหนด: FR/BR อยู่ใน hw/docs/REQUIREMENTS.md · User Story ใน hw/docs/USER-STORIES.md · DESIGN ใน hw/docs/DESIGN.md · ห้ามเปิดหรือค้นไฟล์ชื่อ BUGS-SECRET.md เด็ดขาด (กติกา D5) · ห้ามแก้โค้ดเว็บใน hw/app/ · ห้ามใส่ key/token จริงในไฟล์ใด · เขียนเอกสารเป็นภาษาไทย · ตอบสั้นว่าสร้าง/แก้ไฟล์อะไร",
+   "timeout": 3600
+  },
+  {
+   "id": "D08",
+   "title": "รันทุก Test Case · GIF รายข้อ · TEST-REPORT",
+   "size": "L",
+   "depends_on": [
+    "D06",
+    "D07"
+   ],
+   "skill": "yolo",
+   "difficulty": 4,
+   "output": "hw/test/TEST-REPORT.md",
+   "done": "รัน npx playwright test ครบทุก TC กับเว็บโหมดจำลอง (BUG_MODE=0) · hw/evidence/gif/TC-xx.gif ครบทุก TC (สร้างจากวิดีโอของ test ด้วย bash hw/app/dashboard/gif.sh <video.webm> <out.gif> 0 20 → 10 fps กว้าง 960 ≤ 3 MB ≤ 20 s) · hw/test/TEST-REPORT.md มีตารางผลรายข้อของทุก TC (ผ่าน/ไม่ผ่าน · GIF) และทุกข้อที่ไม่ผ่านจัดเป็น เว็บผิด/แผนผิด/สคริปต์ผิด พร้อมเหตุผล · สรุปเทียบ Exit Criteria เป็นตัวเลข · บันทึกผลดิบ JSON (reporter json) ไว้ที่ hw/test/evidence/run/results.json",
+   "detail": "แก้ spec ที่ผิดเพราะสคริปต์ได้ (บันทึกว่าแก้อะไร) แต่ห้ามแก้เว็บ · ffmpeg ใช้ได้ถ้ามี ถ้าไม่มีให้ติดตั้ง (apt-get install -y ffmpeg) · ห้าม commit โฟลเดอร์ test-results/ node_modules/ · โฟลเดอร์งานคือ repo ของข้อนี้ (cwd) · เว็บโหมดจำลองเปิดรออยู่แล้วที่ http://127.0.0.1:3431 (ผู้ใช้ทดสอบ: ดู hw/docs/TEST-DATA.md รหัสผ่าน Hw-test-pass · reset ข้อมูลด้วย POST /api/test/reset หัวข้อ X-Test-Key: hw-test-key) · โจทย์อยู่ที่ /workspace/plans/shopsnap-d/ref/PROBLEM.md (หัวข้อ 9 = Test Case ขั้นต่ำ) และกติการะยะ D ใน /workspace/plans/shopsnap-d/ref/HOMEWORK-README.md (ตาราง D1–D5 และเกณฑ์คะแนน D) · ตัวอย่างรูปแบบไฟล์อยู่ใน /workspace/plans/shopsnap-d/ref/examples/ · ข้อกำหนด: FR/BR อยู่ใน hw/docs/REQUIREMENTS.md · User Story ใน hw/docs/USER-STORIES.md · DESIGN ใน hw/docs/DESIGN.md · ห้ามเปิดหรือค้นไฟล์ชื่อ BUGS-SECRET.md เด็ดขาด (กติกา D5) · ห้ามแก้โค้ดเว็บใน hw/app/ · ห้ามใส่ key/token จริงในไฟล์ใด · เขียนเอกสารเป็นภาษาไทย · ตอบสั้นว่าสร้าง/แก้ไฟล์อะไร",
+   "timeout": 3600
+  },
+  {
+   "id": "D09",
+   "title": "Bug hunt กับ BUG_MODE=1",
+   "size": "M",
+   "depends_on": [
+    "D08"
+   ],
+   "skill": "ayolo",
+   "difficulty": 3,
+   "output": "hw/test/BUG-HUNT.md",
+   "done": "รันชุดทดสอบเดิมทั้งหมดกับเว็บที่เปิด BUG_MODE=1 · เก็บผลดิบใน hw/test/evidence/bughunt/ (results.json และ log) · hw/test/BUG-HUNT.md ระบุว่าจับได้กี่ข้อจาก 3 พร้อมรหัส TC ที่ fail เพิ่มขึ้นเมื่อเทียบกับ BUG_MODE=0 และอธิบายบั๊กที่สงสัยจากอาการ · ข้อที่คิดว่ายังจับไม่ได้ให้เสนอ TC ที่ควรเพิ่ม · เสร็จแล้วคืนเว็บเป็น BUG_MODE=0",
+   "detail": "สลับเว็บ: cd hw/app && BUG_MODE=1 docker compose up -d web (รอ /api/health 200) แล้วรัน npx playwright test ใน hw/test/e2e ด้วย reporter json → hw/test/evidence/bughunt/results.json · เทียบกับ hw/test/evidence/run/results.json · จากนั้น BUG_MODE=0 docker compose up -d web · โฟลเดอร์งานคือ repo ของข้อนี้ (cwd) · เว็บโหมดจำลองเปิดรออยู่แล้วที่ http://127.0.0.1:3431 (ผู้ใช้ทดสอบ: ดู hw/docs/TEST-DATA.md รหัสผ่าน Hw-test-pass · reset ข้อมูลด้วย POST /api/test/reset หัวข้อ X-Test-Key: hw-test-key) · โจทย์อยู่ที่ /workspace/plans/shopsnap-d/ref/PROBLEM.md (หัวข้อ 9 = Test Case ขั้นต่ำ) และกติการะยะ D ใน /workspace/plans/shopsnap-d/ref/HOMEWORK-README.md (ตาราง D1–D5 และเกณฑ์คะแนน D) · ตัวอย่างรูปแบบไฟล์อยู่ใน /workspace/plans/shopsnap-d/ref/examples/ · ข้อกำหนด: FR/BR อยู่ใน hw/docs/REQUIREMENTS.md · User Story ใน hw/docs/USER-STORIES.md · DESIGN ใน hw/docs/DESIGN.md · ห้ามเปิดหรือค้นไฟล์ชื่อ BUGS-SECRET.md เด็ดขาด (กติกา D5) · ห้ามแก้โค้ดเว็บใน hw/app/ · ห้ามใส่ key/token จริงในไฟล์ใด · เขียนเอกสารเป็นภาษาไทย · ตอบสั้นว่าสร้าง/แก้ไฟล์อะไร",
+   "timeout": 3600
+  }
+ ]
+}

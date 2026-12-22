@@ -1,0 +1,12 @@
+npm notice run shopsnap-e2e@1.0.0 npx
+npm notice run 'playwright' test -g TC-G6-1|TC-G6-2|TC-R1-5|TC-R4-2|TC-MOCK-2 --reporter=list --output=test-results/bughunt-restore-check
+
+Running 5 tests using 1 worker
+
+  ✓  1 [chromium] › tests/03-queue-retry-cap.spec.ts:520:3 › 5.3 ส่งชุด คิว ลองซ้ำ และเพดาน › TC-G6-1 เพดานคิว 200: 199/200 รับ · 201 ได้ 429 Retry-After 60 · ด่วนไม่นับใน P · นับรวมทั้ง U1+U2 (3.0s)
+  ✓  2 [chromium] › tests/03-queue-retry-cap.spec.ts:590:3 › 5.3 ส่งชุด คิว ลองซ้ำ และเพดาน › TC-G6-2 ค่าขอบ Retry-After (208→60 · 209→120) และกลับมารับได้เมื่อเปิด Dispatcher จนคิวว่าง (8.3s)
+  ✓  3 [chromium] › tests/04-rules-r1-r2.spec.ts:23:5 › 5.4 สถานะของรายการ (R1 และ R2) › TC-R1-5 R1 เส้น 80 เท่ากับ (conf=80 → OK) (1.6s)
+  ✓  4 [chromium] › tests/tc-part2-04-rules-r3-r4-pri-mock.spec.ts:104:5 › 5.4 สถานะของรายการ (R3 · R4 · G7 ลำดับสถานะ · Mock · Answer) › TC-R4-2 R4 ค่าขอบเท่ากับ (50×80 → S=50 → OK) (1.6s)
+  ✓  5 [chromium] › tests/tc-part2-04-rules-r3-r4-pri-mock.spec.ts:166:3 › 5.4 สถานะของรายการ (R3 · R4 · G7 ลำดับสถานะ · Mock · Answer) › TC-MOCK-2 ชื่อไฟล์มีข้อความต่อท้าย (_a) ไม่กระทบการแปลงผล → OK (conf=80) (1.5s)
+
+  5 passed (16.5s)
