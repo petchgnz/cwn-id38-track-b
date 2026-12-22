@@ -16,22 +16,22 @@
 
 ## 2. รายการของชุดวัดผลลับที่โมเดลที่เทรนตอบผิด (ดูด้วยตา · ไม่เกิน 10 รายการ)
 
-> **ยังไม่เสร็จ — พนักงานต้องเปิดภาพดูเอง** ภาพของชุดวัดผลลับห้ามส่งออกนอกเครื่อง จึงไม่ได้ให้ AI ดูภาพ ตารางด้านล่างคือรายการผู้สมัคร 10 รายการที่คัดอัตโนมัติจากไฟล์ผล (คำตอบของ 2 โมเดลไม่ตรงกัน และความมั่นใจต่ำสุด) ให้เปิดภาพ `hidden_eval/<id>.jpg` บนเครื่องตัวเอง ติ๊กว่าผิดจริงหรือไม่ แล้วจัดกลุ่มสาเหตุ (เช่น ภาพเล็ก/มืด · วัตถุบัง · คลาสใกล้กัน · ป้ายเฉลยกำกวม) และลบหมายเหตุนี้
+> **ดูด้วยตาแล้ว:** พนักงานเปิดภาพ `hidden_eval/<id>.jpg` บนเครื่องของตัวเองและตัดสินคอลัมน์ "ผิดจริง?" เอง (✅ = trained ผิดจริง · ❌ = trained ถูก) · ภาพของชุดวัดผลลับไม่ได้ส่งให้ AI หรือบริการภายนอก · คอลัมน์กลุ่มสาเหตุระบุช่องของคำตอบที่ trained ต่างจาก baseline ประกอบกับผลที่พนักงานตัดสิน · รายการผู้สมัครคัดอัตโนมัติจากไฟล์ผล (คำตอบของ 2 โมเดลไม่ตรงกัน และความมั่นใจต่ำสุด)
 
-| # | id | baseline (หมวด / เพศ / สี) | trained (หมวด / เพศ / สี) | logprob ต่ำสุด | ผิดจริง? | กลุ่มสาเหตุ (เติมหลังดูภาพ) |
-|---|---|---|---|---|---|---|
-| 1 | `29f2c58f` | Apparel / Women / Orange | Accessories / Women / Orange | -0.31 | ☐ | |
-| 2 | `25106fae` | Footwear / Men / Black | Accessories / Men / Black | -0.08 | ☐ | |
-| 3 | `42cf5328` | Footwear / Men / White | Accessories / Men / White | -0.04 | ☐ | |
-| 4 | `5555ebf7` | Footwear / Men / Silver | Accessories / Men / Black | -0.04 | ☐ | |
-| 5 | `294fef49` | Apparel / Women / Silver | Accessories / Men / Steel | -0.03 | ☐ | |
-| 6 | `da6fef4a` | Apparel / Children / Blue | Accessories / Unisex / Blue | -0.03 | ☐ | |
-| 7 | `6feafef3` | Footwear / Men / Black | Accessories / Men / Black | -0.03 | ☐ | |
-| 8 | `d962f7bc` | Apparel / Women / Gold | Accessories / Women / White | -0.03 | ☐ | |
-| 9 | `3ff3531b` | Footwear / Men / Red | Accessories / Men / Red | -0.02 | ☐ | |
-| 10 | `56c85600` | Footwear / Men / Green | Accessories / Men / Black | -0.02 | ☐ | |
+| #   | id         | baseline (หมวด / เพศ / สี) | trained (หมวด / เพศ / สี)    | logprob ต่ำสุด | ผิดจริง? | กลุ่มสาเหตุ |
+| --- | ---------- | -------------------------- | ---------------------------- | -------------- | -------- | --------------------------- |
+| 1   | `29f2c58f` | Apparel / Women / Orange   | Accessories / Women / Orange | -0.31          | ✅        | หมวดผิด: ตอบ Accessories (baseline ตอบ Apparel) |
+| 2   | `25106fae` | Footwear / Men / Black     | Accessories / Men / Black    | -0.08          | ❌        | trained ถูก (Accessories) · baseline ตอบ Footwear ผิด |
+| 3   | `42cf5328` | Footwear / Men / White     | Accessories / Men / White    | -0.04          | ❌        | trained ถูก (Accessories) · baseline ตอบ Footwear ผิด |
+| 4   | `5555ebf7` | Footwear / Men / Silver    | Accessories / Men / Black    | -0.04          | ✅        | หมวดผิด (Accessories) และสีต่างจาก baseline (Black / Silver) |
+| 5   | `294fef49` | Apparel / Women / Silver   | Accessories / Men / Steel    | -0.03          | ✅        | ต่างจาก baseline ทั้ง 3 ช่อง: หมวด Accessories · เพศ Men · สี Steel |
+| 6   | `da6fef4a` | Apparel / Children / Blue  | Accessories / Unisex / Blue  | -0.03          | ❌        | trained ถูก (Accessories) · baseline ตอบ Apparel ผิด |
+| 7   | `6feafef3` | Footwear / Men / Black     | Accessories / Men / Black    | -0.03          | ❌        | trained ถูก (Accessories) · baseline ตอบ Footwear ผิด |
+| 8   | `d962f7bc` | Apparel / Women / Gold     | Accessories / Women / White  | -0.03          | ✅        | หมวดผิด (Accessories) และสีต่างจาก baseline (White / Gold) |
+| 9   | `3ff3531b` | Footwear / Men / Red       | Accessories / Men / Red      | -0.02          | ✅        | หมวดผิด: ตอบ Accessories (baseline ตอบ Footwear) |
+| 10  | `56c85600` | Footwear / Men / Green     | Accessories / Men / Black    | -0.02          | ✅        | หมวดผิด (Accessories) และสีต่างจาก baseline (Black / Green) |
 
-**สรุปกลุ่มสาเหตุ:** _(เติมหลังดูภาพ)_
+**สรุปกลุ่มสาเหตุ:** ทั้ง 10 รายการผู้สมัคร trained ตอบหมวด **Accessories** ด้วยความมั่นใจสูง (logprob ต่ำสุด −0.02 ถึง −0.31) ขณะที่ baseline ตอบ Footwear หรือ Apparel · พนักงานดูภาพแล้ว trained ผิดจริง **6 รายการ** (#1 · #4 · #5 · #8 · #9 · #10) และถูก 4 รายการ (#2 · #3 · #6 · #7 ซึ่ง baseline ผิด) · กลุ่มสาเหตุหลักคือ **โมเดลหลัง LoRA เอนไปตอบ Accessories** กับสินค้าที่เป็นรองเท้าหรือเสื้อผ้า และมั่นใจสูงแม้ตอบผิด (ความมั่นใจจึงใช้คัดรายการผิดไม่ได้ดี) · 3 ใน 6 รายการที่ผิดมีสีผิดร่วมด้วย (#4 · #8 · #10) · ข้อเสนอ: ตรวจสัดส่วนหมวดในชุดเทรนและถ่วงน้ำหนักหมวด Footwear / Apparel ให้สมดุล
 
 ## 3. Overfitting (อ้างอิง `train-log.csv` และ `val-log.csv`)
 
