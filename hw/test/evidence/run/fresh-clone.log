@@ -1,0 +1,4 @@
+# fresh clone · git clone ใหม่ · cp .env.example .env · docker compose up -d --build · python test/smoke.py · 2026-12-22 (UTC+7)
+b health=200 after 12s commit=data-commit="cc9267e"
+  V17  7/7 PASS
+  total 166/166 in 88.9s

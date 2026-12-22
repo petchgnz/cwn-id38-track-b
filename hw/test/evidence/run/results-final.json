@@ -1,0 +1,2702 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "/workspace/plans/shopsnap-d/app/hw/test/e2e/node_modules/.bin/playwright",
+      "test",
+      "--reporter=json"
+    ],
+    "configFile": "/workspace/plans/shopsnap-d/app/hw/test/e2e/playwright.config.ts",
+    "rootDir": "/workspace/plans/shopsnap-d/app/hw/test/e2e/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/workspace/plans/shopsnap-d/app/hw/test/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/workspace/plans/shopsnap-d/app/hw/test/e2e/tests",
+        "snapshotDir": "/workspace/plans/shopsnap-d/app/hw/test/e2e/tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 120000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3431",
+          "video": "on",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "acceptDownloads": true,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Safari/537.36",
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "01-auth.spec.ts",
+      "file": "01-auth.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "5.1 เข้าสู่ระบบและสิทธิ์",
+          "file": "01-auth.spec.ts",
+          "line": 21,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-AUTH-1 ล็อกอิน 4 บัญชี เปิดหน้าที่มีสิทธิ์ และออกจากระบบได้ทุกบทบาท",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3032,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:29:03.114Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/01-auth-5-1-เข้าสู่ระบบและ-dd874-ิ์-และออกจากระบบได้ทุกบทบาท-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "791b3c4e0869e77b2651-98a231144420629d1240",
+              "file": "01-auth.spec.ts",
+              "line": 22,
+              "column": 3
+            },
+            {
+              "title": "TC-AUTH-2 รหัสผ่านผิดและผู้ใช้ไม่มีจริงเข้าไม่ได้และได้ข้อความ error เดียวกัน",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 559,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:29:06.219Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/01-auth-5-1-เข้าสู่ระบบและ-a5afb-ละได้ข้อความ-error-เดียวกัน-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "791b3c4e0869e77b2651-7415635ed50a1002c570",
+              "file": "01-auth.spec.ts",
+              "line": 93,
+              "column": 3
+            },
+            {
+              "title": "TC-AUTH-3 ไม่ล็อกอินเข้า 4 หน้าและยิง API 6 เส้นทางไม่ได้ ไม่มีรายการถูกบันทึก",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 505,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:29:06.783Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/01-auth-5-1-เข้าสู่ระบบและ-ebfa4-ไม่ได้-ไม่มีรายการถูกบันทึก-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "791b3c4e0869e77b2651-0cf4bcec497e3d22f567",
+              "file": "01-auth.spec.ts",
+              "line": 128,
+              "column": 3
+            },
+            {
+              "title": "TC-G12-1 แยกข้อมูลตามร้าน (staff1/staff2) และผู้ตรวจทานเห็นทุกร้านพร้อมปุ่มแก้ผล",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3932,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:29:07.292Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/01-auth-5-1-เข้าสู่ระบบและ-3cc33-านเห็นทุกร้านพร้อมปุ่มแก้ผล-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "791b3c4e0869e77b2651-1d1ad0c37f30f68e16ec",
+              "file": "01-auth.spec.ts",
+              "line": 166,
+              "column": 3
+            },
+            {
+              "title": "TC-G12-2 ตารางสิทธิ์ 4 บัญชี × 4 หน้า (16 ช่อง) ตรงตามบทบาททุกช่อง",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2325,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:29:11.230Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/01-auth-5-1-เข้าสู่ระบบและ-17248--16-ช่อง-ตรงตามบทบาททุกช่อง-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "791b3c4e0869e77b2651-8cba1d8dc5b51299824a",
+              "file": "01-auth.spec.ts",
+              "line": 221,
+              "column": 3
+            },
+            {
+              "title": "TC-G12-3 สิทธิ์ระดับ API ทุกบทบาท (403 เมื่อไม่มีสิทธิ์ · 200 สำหรับตัวควบคุม)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1839,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:29:13.562Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/01-auth-5-1-เข้าสู่ระบบและ-01b4b-ทธิ์-·-200-สำหรับตัวควบคุม--chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "791b3c4e0869e77b2651-dbf593aeebe4b61137e4",
+              "file": "01-auth.spec.ts",
+              "line": 300,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "02-system.spec.ts",
+      "file": "02-system.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "5.2 ระบบและ API ทดสอบ",
+          "file": "02-system.spec.ts",
+          "line": 15,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-SYS-1 ตรวจ /api/health, ความปลอดภัย API ทดสอบ, reset และหยุด/เปิด Dispatcher",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7935,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:29:15.408Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/02-system-5-2-ระบบและ-API--f1eb5-set-และหยุด-เปิด-Dispatcher-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "96fd7595921409a32ca7-e05fb53783aea0da4f6f",
+              "file": "02-system.spec.ts",
+              "line": 16,
+              "column": 3
+            },
+            {
+              "title": "TC-SYS-2 ตรวจ build-stamp ครบทั้ง 5 หน้า (tag, mode, commit hex, เวลา UTC ≤ 300 s)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1475,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:29:23.347Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/02-system-5-2-ระบบและ-API--5da02-ommit-hex-เวลา-UTC-≤-300-s--chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "96fd7595921409a32ca7-8b0f7284e453bb853547",
+              "file": "02-system.spec.ts",
+              "line": 81,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "03-queue-retry-cap.spec.ts",
+      "file": "03-queue-retry-cap.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "5.3 ส่งชุด คิว ลองซ้ำ และเพดาน",
+          "file": "03-queue-retry-cap.spec.ts",
+          "line": 22,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G1-1 ขนาดชุดนอกช่วง (0 ไฟล์ผ่าน UI/API และ 31 ไฟล์) ปฏิเสธทั้งชุดและไม่บันทึก",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 741,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:29:24.836Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/03-queue-retry-cap-5-3-ส่ง-862c3-์-ปฏิเสธทั้งชุดและไม่บันทึก-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6bcc32210ad3910b8829-e136fbabc6b30c47a8c9",
+              "file": "03-queue-retry-cap.spec.ts",
+              "line": 23,
+              "column": 3
+            },
+            {
+              "title": "TC-G1-2 ขนาดชุดค่าขอบรับได้ (1 · 29 · 30) ครบ 60 รายการ seq 1–60 ไม่ซ้ำไม่ขาด และจบใน 60 s",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6411,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:29:25.581Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/03-queue-retry-cap-5-3-ส่ง-7dfd9-0-ไม่ซ้ำไม่ขาด-และจบใน-60-s-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6bcc32210ad3910b8829-6378bd6f49698880798a",
+              "file": "03-queue-retry-cap.spec.ts",
+              "line": 66,
+              "column": 3
+            },
+            {
+              "title": "TC-G2-1 ขนาดไฟล์ PNG ค่าขอบรับได้ (5,242,879 และ 5,242,880 ไบต์) ผ่านและอ่าน S=60 ได้จริง",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2799,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:29:31.996Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/03-queue-retry-cap-5-3-ส่ง-7d1ee-ต์-ผ่านและอ่าน-S-60-ได้จริง-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6bcc32210ad3910b8829-6394f0c44407e26b3a92",
+              "file": "03-queue-retry-cap.spec.ts",
+              "line": 110,
+              "column": 3
+            },
+            {
+              "title": "TC-G2-2 ไฟล์เกิน 5 MB และไฟล์ผิดชนิด (magic bytes ไม่ใช่ JPG/PNG) ปฏิเสธทั้งชุดและไม่บันทึก",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1340,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:29:34.798Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/03-queue-retry-cap-5-3-ส่ง-1dbb4-G-ปฏิเสธทั้งชุดและไม่บันทึก-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6bcc32210ad3910b8829-db0686f9e39cb280a427",
+              "file": "03-queue-retry-cap.spec.ts",
+              "line": 148,
+              "column": 3
+            },
+            {
+              "title": "TC-G3-1 งานด่วนค่าขอบ 4 · 5 รับและ 6 ปฏิเสธทั้งชุด พร้อมตรวจ data-urgent",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2175,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:29:36.142Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/03-queue-retry-cap-5-3-ส่ง-c431f-้งชุด-พร้อมตรวจ-data-urgent-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6bcc32210ad3910b8829-225dd63d88e1e36b483c",
+              "file": "03-queue-retry-cap.spec.ts",
+              "line": 172,
+              "column": 3
+            },
+            {
+              "title": "TC-G4-1 ลำดับการหยิบ 4 : 1 (ปกติ 10 + ด่วน 5 + ด่วน 5) ตรงตาม data-seq 1–20",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3192,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:29:38.321Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/03-queue-retry-cap-5-3-ส่ง-a4d6c-ด่วน-5-ตรงตาม-data-seq-1–20-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6bcc32210ad3910b8829-d0b1cd65de3f659cda03",
+              "file": "03-queue-retry-cap.spec.ts",
+              "line": 224,
+              "column": 3
+            },
+            {
+              "title": "TC-G4-2 ไม่มีปกติรอ หยิบด่วนติดกันเกิน 4 ได้ตามลำดับที่รับ (seq 1–6)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1852,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:29:41.517Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/03-queue-retry-cap-5-3-ส่ง-27507--ได้ตามลำดับที่รับ-seq-1–6--chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6bcc32210ad3910b8829-e34477d69dc3de2cfff1",
+              "file": "03-queue-retry-cap.spec.ts",
+              "line": 315,
+              "column": 3
+            },
+            {
+              "title": "TC-G5-1 ลองซ้ำ 3 ครั้ง: good (1), fail2 (3→OK), poison (3→ERROR) และล็อก NGINX เพิ่ม 7 บรรทัด",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 10045,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:29:43.372Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/03-queue-retry-cap-5-3-ส่ง-6f2f5-ละล็อก-NGINX-เพิ่ม-7-บรรทัด-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6bcc32210ad3910b8829-6b800fcf72829b137b8e",
+              "file": "03-queue-retry-cap.spec.ts",
+              "line": 371,
+              "column": 3
+            },
+            {
+              "title": "TC-ERR-1 รายการ poison หยุดที่ 3 ครั้ง (ไม่มีครั้งที่ 4) และส่งไฟล์เดิมซ้ำเป็นชุดใหม่ได้",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 12786,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:29:53.420Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/03-queue-retry-cap-5-3-ส่ง-06487-่งไฟล์เดิมซ้ำเป็นชุดใหม่ได้-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6bcc32210ad3910b8829-bc57fbf8f31ddbeb2724",
+              "file": "03-queue-retry-cap.spec.ts",
+              "line": 423,
+              "column": 3
+            },
+            {
+              "title": "TC-ERR-2 รายการ fail2 สำเร็จครั้งที่ 3 และ data-request-id / data-upstream ตรงกับบรรทัด 200 ใน NGINX log",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4076,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:30:06.208Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/03-queue-retry-cap-5-3-ส่ง-8ebd3-งกับบรรทัด-200-ใน-NGINX-log-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6bcc32210ad3910b8829-ca1deadf80aab9a003f2",
+              "file": "03-queue-retry-cap.spec.ts",
+              "line": 480,
+              "column": 3
+            },
+            {
+              "title": "TC-G6-1 เพดานคิว 200: 199/200 รับ · 201 ได้ 429 Retry-After 60 · ด่วนไม่นับใน P · นับรวมทั้ง U1+U2",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2886,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:30:10.288Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/03-queue-retry-cap-5-3-ส่ง-1a70d-่นับใน-P-·-นับรวมทั้ง-U1-U2-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6bcc32210ad3910b8829-eb2ff061048afb2474ab",
+              "file": "03-queue-retry-cap.spec.ts",
+              "line": 520,
+              "column": 3
+            },
+            {
+              "title": "TC-G6-2 ค่าขอบ Retry-After (208→60 · 209→120) และกลับมารับได้เมื่อเปิด Dispatcher จนคิวว่าง",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8355,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:30:13.181Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/03-queue-retry-cap-5-3-ส่ง-6d3c5-่อเปิด-Dispatcher-จนคิวว่าง-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6bcc32210ad3910b8829-7dd9bcedd387b9020d35",
+              "file": "03-queue-retry-cap.spec.ts",
+              "line": 590,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "04-rules-r1-r2.spec.ts",
+      "file": "04-rules-r1-r2.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "5.4 สถานะของรายการ (R1 และ R2)",
+          "file": "04-rules-r1-r2.spec.ts",
+          "line": 6,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-R1-1 R1 เส้น 50 ต่ำกว่า (conf=49 → ALERT)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1648,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:30:21.545Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/04-rules-r1-r2-5-4-สถานะขอ-deb93-50-ต่ำกว่า-conf-49-→-ALERT--chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "68049723c85d99d49f09-48f5fb3c493d1156d5ef",
+              "file": "04-rules-r1-r2.spec.ts",
+              "line": 23,
+              "column": 5
+            },
+            {
+              "title": "TC-R1-2 R1 เส้น 50 เท่ากับ (conf=50 → WARN)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1567,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:30:23.196Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/04-rules-r1-r2-5-4-สถานะขอ-8e550--50-เท่ากับ-conf-50-→-WARN--chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "68049723c85d99d49f09-67db8df85f76373c0719",
+              "file": "04-rules-r1-r2.spec.ts",
+              "line": 23,
+              "column": 5
+            },
+            {
+              "title": "TC-R1-3 R1 เส้น 50 สูงกว่า (conf=51 → WARN)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1567,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:30:24.766Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/04-rules-r1-r2-5-4-สถานะขอ-2c2ce--50-สูงกว่า-conf-51-→-WARN--chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "68049723c85d99d49f09-cc495c500ec182af894d",
+              "file": "04-rules-r1-r2.spec.ts",
+              "line": 23,
+              "column": 5
+            },
+            {
+              "title": "TC-R1-4 R1 เส้น 80 ต่ำกว่า (conf=79 → WARN)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1557,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:30:26.336Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/04-rules-r1-r2-5-4-สถานะขอ-2a065--80-ต่ำกว่า-conf-79-→-WARN--chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "68049723c85d99d49f09-ccdbd3f7fd66712768dc",
+              "file": "04-rules-r1-r2.spec.ts",
+              "line": 23,
+              "column": 5
+            },
+            {
+              "title": "TC-R1-5 R1 เส้น 80 เท่ากับ (conf=80 → OK)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1530,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:30:27.896Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/04-rules-r1-r2-5-4-สถานะขอ-62adf-้น-80-เท่ากับ-conf-80-→-OK--chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "68049723c85d99d49f09-01bc2c285caca14d5137",
+              "file": "04-rules-r1-r2.spec.ts",
+              "line": 23,
+              "column": 5
+            },
+            {
+              "title": "TC-R1-6 R1 เส้น 80 สูงกว่า (conf=81 → OK)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1549,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:30:29.428Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/04-rules-r1-r2-5-4-สถานะขอ-9627b-้น-80-สูงกว่า-conf-81-→-OK--chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "68049723c85d99d49f09-1aa0ed19ab5a88594d7d",
+              "file": "04-rules-r1-r2.spec.ts",
+              "line": 23,
+              "column": 5
+            },
+            {
+              "title": "TC-R1-7 R1 ค่าสุดขั้ว (conf=0 → ALERT และ conf=100 → OK)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1670,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:30:30.980Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/04-rules-r1-r2-5-4-สถานะขอ-2893a--→-ALERT-และ-conf-100-→-OK--chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "68049723c85d99d49f09-e91f25bf604dd60c9ff1",
+              "file": "04-rules-r1-r2.spec.ts",
+              "line": 30,
+              "column": 3
+            },
+            {
+              "title": "TC-R2-1 R2 เส้น 20 ต่ำกว่า (L=19 → WARN)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1592,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:30:32.653Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/04-rules-r1-r2-5-4-สถานะขอ-e1270-ส้น-20-ต่ำกว่า-L-19-→-WARN--chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "68049723c85d99d49f09-bc6d50b0399461a39f27",
+              "file": "04-rules-r1-r2.spec.ts",
+              "line": 63,
+              "column": 5
+            },
+            {
+              "title": "TC-R2-2 R2 เส้น 20 เท่ากับ (L=20 → OK)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1570,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:30:34.248Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/04-rules-r1-r2-5-4-สถานะขอ-79683--เส้น-20-เท่ากับ-L-20-→-OK--chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "68049723c85d99d49f09-b6c346e38f776cad5bf8",
+              "file": "04-rules-r1-r2.spec.ts",
+              "line": 63,
+              "column": 5
+            },
+            {
+              "title": "TC-R2-3 R2 เส้น 20 สูงกว่า (L=21 → OK)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1541,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:30:35.820Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/04-rules-r1-r2-5-4-สถานะขอ-80fa5--เส้น-20-สูงกว่า-L-21-→-OK--chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "68049723c85d99d49f09-81ab0269860ee85d98f8",
+              "file": "04-rules-r1-r2.spec.ts",
+              "line": 63,
+              "column": 5
+            },
+            {
+              "title": "TC-R2-4 R2 เส้น 200 ต่ำกว่า (L=199 → OK)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1616,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:30:37.365Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/04-rules-r1-r2-5-4-สถานะขอ-a469d-ส้น-200-ต่ำกว่า-L-199-→-OK--chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "68049723c85d99d49f09-9f2223542ac7a6d41f07",
+              "file": "04-rules-r1-r2.spec.ts",
+              "line": 63,
+              "column": 5
+            },
+            {
+              "title": "TC-R2-5 R2 เส้น 200 เท่ากับ (L=200 → OK)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1704,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:30:38.984Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/04-rules-r1-r2-5-4-สถานะขอ-42cc3-ส้น-200-เท่ากับ-L-200-→-OK--chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "68049723c85d99d49f09-a70523f5085a1aee1fb7",
+              "file": "04-rules-r1-r2.spec.ts",
+              "line": 63,
+              "column": 5
+            },
+            {
+              "title": "TC-R2-6 R2 เส้น 200 สูงกว่า (L=201 → WARN)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1661,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:30:40.691Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/04-rules-r1-r2-5-4-สถานะขอ-bb342-น-200-สูงกว่า-L-201-→-WARN--chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "68049723c85d99d49f09-982c793ff13a598c56cf",
+              "file": "04-rules-r1-r2.spec.ts",
+              "line": 63,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "tc-part2-04-rules-r3-r4-pri-mock.spec.ts",
+      "file": "tc-part2-04-rules-r3-r4-pri-mock.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "5.4 สถานะของรายการ (R3 · R4 · G7 ลำดับสถานะ · Mock · Answer)",
+          "file": "tc-part2-04-rules-r3-r4-pri-mock.spec.ts",
+          "line": 6,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-R3-1 R3 หมวด Personal Care → อย่างน้อย WARN",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1648,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:30:42.361Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/tc-part2-04-rules-r3-r4-pr-dc0ff-sonal-Care-→-อย่างน้อย-WARN-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "14dbe081b04cd0b1906f-16781fd337604c1104a4",
+              "file": "tc-part2-04-rules-r3-r4-pri-mock.spec.ts",
+              "line": 46,
+              "column": 5
+            },
+            {
+              "title": "TC-R3-2 R3 หมวด Apparel → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1583,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:30:44.012Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/tc-part2-04-rules-r3-r4-pr-234ac-C-R3-2-R3-หมวด-Apparel-→-OK-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "14dbe081b04cd0b1906f-03fc198750650f7ccf2b",
+              "file": "tc-part2-04-rules-r3-r4-pri-mock.spec.ts",
+              "line": 46,
+              "column": 5
+            },
+            {
+              "title": "TC-R3-3 R3 หมวด Accessories → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1558,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:30:45.598Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/tc-part2-04-rules-r3-r4-pr-f8a07--3-R3-หมวด-Accessories-→-OK-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "14dbe081b04cd0b1906f-abe67362971f96d7574d",
+              "file": "tc-part2-04-rules-r3-r4-pri-mock.spec.ts",
+              "line": 46,
+              "column": 5
+            },
+            {
+              "title": "TC-R3-4 R3 หมวด Footwear → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1607,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:30:47.159Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/tc-part2-04-rules-r3-r4-pr-7d735--R3-4-R3-หมวด-Footwear-→-OK-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "14dbe081b04cd0b1906f-3ce7af1af9cc39c6e6c5",
+              "file": "tc-part2-04-rules-r3-r4-pri-mock.spec.ts",
+              "line": 46,
+              "column": 5
+            },
+            {
+              "title": "TC-R4-1 R4 ค่าขอบต่ำกว่า (49×80 → S=49 → INVALID)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1666,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:30:48.770Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/tc-part2-04-rules-r3-r4-pr-efb23-ว่า-49×80-→-S-49-→-INVALID--chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "14dbe081b04cd0b1906f-b9f4422b9f7aa69cc0eb",
+              "file": "tc-part2-04-rules-r3-r4-pri-mock.spec.ts",
+              "line": 104,
+              "column": 5
+            },
+            {
+              "title": "TC-R4-2 R4 ค่าขอบเท่ากับ (50×80 → S=50 → OK)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1617,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:30:50.440Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/tc-part2-04-rules-r3-r4-pr-ced68-บเท่ากับ-50×80-→-S-50-→-OK--chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "14dbe081b04cd0b1906f-1d009634af0b5cdd6508",
+              "file": "tc-part2-04-rules-r3-r4-pri-mock.spec.ts",
+              "line": 104,
+              "column": 5
+            },
+            {
+              "title": "TC-R4-3 R4 ค่าขอบสูงกว่า (51×80 → S=51 → OK)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1536,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:30:52.060Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/tc-part2-04-rules-r3-r4-pr-30b61-บสูงกว่า-51×80-→-S-51-→-OK--chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "14dbe081b04cd0b1906f-7fc01d271eb57f991850",
+              "file": "tc-part2-04-rules-r3-r4-pri-mock.spec.ts",
+              "line": 104,
+              "column": 5
+            },
+            {
+              "title": "TC-R4-4 R4 แนวนอน 80×49 (ใช้ด้านสั้น S=49 ไม่ใช่ความกว้าง → INVALID)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1563,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:30:53.599Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/tc-part2-04-rules-r3-r4-pr-47b2a--ไม่ใช่ความกว้าง-→-INVALID--chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "14dbe081b04cd0b1906f-93bdf75f8c1f44ef36e1",
+              "file": "tc-part2-04-rules-r3-r4-pri-mock.spec.ts",
+              "line": 104,
+              "column": 5
+            },
+            {
+              "title": "TC-PRI-1 G7 ชนกัน R1 ALERT (conf=40) + R3 WARN (Personal Care) → ALERT",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1558,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:30:55.165Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/tc-part2-04-rules-r3-r4-pr-b6e28--WARN-Personal-Care-→-ALERT-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "14dbe081b04cd0b1906f-d9295a0892f443bdf28b",
+              "file": "tc-part2-04-rules-r3-r4-pri-mock.spec.ts",
+              "line": 119,
+              "column": 3
+            },
+            {
+              "title": "TC-PRI-2 G7 ชนกัน R4 INVALID (49×80) + R1 ALERT (conf=40) → INVALID",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1530,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:30:56.727Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/tc-part2-04-rules-r3-r4-pr-8552b--R1-ALERT-conf-40-→-INVALID-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "14dbe081b04cd0b1906f-bf9be105204a4b72c365",
+              "file": "tc-part2-04-rules-r3-r4-pri-mock.spec.ts",
+              "line": 130,
+              "column": 3
+            },
+            {
+              "title": "TC-PRI-3 G7 ชนกัน R2 WARN (L=19) + R3 WARN (Personal Care) → ยังเป็น WARN ไม่ยกระดับ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1551,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:30:58.260Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/tc-part2-04-rules-r3-r4-pr-15e9c-e-→-ยังเป็น-WARN-ไม่ยกระดับ-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "14dbe081b04cd0b1906f-cf218f881aec0a9bb4df",
+              "file": "tc-part2-04-rules-r3-r4-pri-mock.spec.ts",
+              "line": 142,
+              "column": 3
+            },
+            {
+              "title": "TC-MOCK-1 ชื่อไฟล์นอกรูปแบบ (shirt.jpg) ใช้ค่าตั้งต้น kA_f90_d100 → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1536,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:30:59.813Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/tc-part2-04-rules-r3-r4-pr-e5de8-ค่าตั้งต้น-kA-f90-d100-→-OK-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "14dbe081b04cd0b1906f-5e21e1b2b324331895c6",
+              "file": "tc-part2-04-rules-r3-r4-pri-mock.spec.ts",
+              "line": 154,
+              "column": 3
+            },
+            {
+              "title": "TC-MOCK-2 ชื่อไฟล์มีข้อความต่อท้าย (_a) ไม่กระทบการแปลงผล → OK (conf=80)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1562,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:31:01.352Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/tc-part2-04-rules-r3-r4-pr-42546-ระทบการแปลงผล-→-OK-conf-80--chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "14dbe081b04cd0b1906f-dce505560b7f4d03ef29",
+              "file": "tc-part2-04-rules-r3-r4-pri-mock.spec.ts",
+              "line": 166,
+              "column": 3
+            },
+            {
+              "title": "TC-MOCK-3 ภาพ PNG (kC_f79_d100.png) รับได้ตาม G2 → Accessories, conf=79 → WARN",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1594,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:31:02.918Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/tc-part2-04-rules-r3-r4-pr-b58d5--Accessories-conf-79-→-WARN-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "14dbe081b04cd0b1906f-985632d96b625b34f851",
+              "file": "tc-part2-04-rules-r3-r4-pri-mock.spec.ts",
+              "line": 177,
+              "column": 3
+            },
+            {
+              "title": "TC-ANS-1 ตรวจ answer ครบทุกช่อง (Personal Care, Unisex, Black, conf=73, desc_len=150) และแสดงในแถว",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1559,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:31:04.515Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/tc-part2-04-rules-r3-r4-pr-70395-3-desc-len-150-และแสดงในแถว-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "14dbe081b04cd0b1906f-2788da8793e21dd2bc2b",
+              "file": "tc-part2-04-rules-r3-r4-pri-mock.spec.ts",
+              "line": 188,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "tc-part2-05-results-override.spec.ts",
+      "file": "tc-part2-05-results-override.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "5.5 หน้าผลและการแก้ผล",
+          "file": "tc-part2-05-results-override.spec.ts",
+          "line": 14,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-RES-1 หน้า /results แสดงครบ 301 รายการในหน้าเดียว เรียงใหม่อยู่บน (staff1 และ reviewer1)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17329,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:31:06.080Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/tc-part2-05-results-overri-3c22c-ยู่บน-staff1-และ-reviewer1--chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "35c4cafcdda1853fbba9-c99122ec79d7c81404c1",
+              "file": "tc-part2-05-results-override.spec.ts",
+              "line": 15,
+              "column": 3
+            },
+            {
+              "title": "TC-G8-1 แก้ผลผ่านหน้า UI ที่ค่าขอบความยาวเหตุผลหลัง trim: 9 ปฏิเสธ · 10 และ 11 รับ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4282,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:31:23.412Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/tc-part2-05-results-overri-32fcd-im-9-ปฏิเสธ-·-10-และ-11-รับ-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "35c4cafcdda1853fbba9-583a71a91c5b6fddcfd6",
+              "file": "tc-part2-05-results-override.spec.ts",
+              "line": 79,
+              "column": 3
+            },
+            {
+              "title": "TC-G8-2 ตรวจ API override ฝั่ง server นับ Unicode code point หลัง trim และคง data-original-status เมื่อแก้ซ้ำ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7027,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:31:27.698Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/tc-part2-05-results-overri-653cb-original-status-เมื่อแก้ซ้ำ-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "35c4cafcdda1853fbba9-7d524fdc0691220313ec",
+              "file": "tc-part2-05-results-override.spec.ts",
+              "line": 169,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "tc-part2-06-report-csv.spec.ts",
+      "file": "tc-part2-06-report-csv.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "5.6 รายงานรายวันและ CSV",
+          "file": "tc-part2-06-report-csv.spec.ts",
+          "line": 49,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G9-1 อัตราปกติ NA (ตัวหาร 0 + CSV) → 100.0 none → 50.0 red",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6615,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:31:34.734Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/tc-part2-06-report-csv-5-6-7a71d-CSV-→-100-0-none-→-50-0-red-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "59280e9c0238ee756451-4a033ac4c62fc145cc37",
+              "file": "tc-part2-06-report-csv.spec.ts",
+              "line": 50,
+              "column": 3
+            },
+            {
+              "title": "TC-G9-2 สูตรอัตราปกติรวม ALERT ไม่นับ INVALID/ERROR และปัดครึ่งขึ้น 31.25 → 31.3",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4794,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:31:41.352Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/tc-part2-06-report-csv-5-6-70777-ละปัดครึ่งขึ้น-31-25-→-31-3-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "59280e9c0238ee756451-2c1e5650c3f4fc479cb0",
+              "file": "tc-part2-06-report-csv.spec.ts",
+              "line": 129,
+              "column": 3
+            },
+            {
+              "title": "TC-G9-3 วันเริ่มต้นของ /report และ report_date ตาม Asia/Bangkok และเลือกเมื่อวานไม่นับวันนี้",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2112,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:31:46.150Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/tc-part2-06-report-csv-5-6-aacb1-ละเลือกเมื่อวานไม่นับวันนี้-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "59280e9c0238ee756451-654aed4090f31050e757",
+              "file": "tc-part2-06-report-csv.spec.ts",
+              "line": 168,
+              "column": 3
+            },
+            {
+              "title": "TC-G10-1 เส้นแดงค่าขอบต่ำกว่า: 146 OK / 49 WARN (146/195 = 74.9) → red",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7588,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:31:48.266Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/tc-part2-06-report-csv-5-6-09e82--49-WARN-146-195-74-9-→-red-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "59280e9c0238ee756451-2f4f53f7efeaa38336c4",
+              "file": "tc-part2-06-report-csv.spec.ts",
+              "line": 221,
+              "column": 3
+            },
+            {
+              "title": "TC-G10-2 เส้นแดงค่าขอบเท่ากับ 75.0 none และเปลี่ยนเป็น 50.0 red หลังผู้ตรวจทานแก้ผล",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3262,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:31:55.857Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/tc-part2-06-report-csv-5-6-50b95-0-0-red-หลังผู้ตรวจทานแก้ผล-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "59280e9c0238ee756451-070a4c58fd9c95d6287b",
+              "file": "tc-part2-06-report-csv.spec.ts",
+              "line": 252,
+              "column": 3
+            },
+            {
+              "title": "TC-G10-3 เส้นแดงค่าขอบสูงกว่า: 148 OK / 49 WARN (148/197 = 75.1) → none",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7857,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:31:59.123Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/tc-part2-06-report-csv-5-6-0ab46-49-WARN-148-197-75-1-→-none-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "59280e9c0238ee756451-19fb0f84e9f1d8abd93a",
+              "file": "tc-part2-06-report-csv.spec.ts",
+              "line": 305,
+              "column": 3
+            },
+            {
+              "title": "TC-G11-1 ส่งออก CSV ครบหัวคอลัมน์และตัวเลขตรง report-row ทั้ง U1 และ U2",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4958,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:32:06.982Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/tc-part2-06-report-csv-5-6-0655d-ง-report-row-ทั้ง-U1-และ-U2-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "59280e9c0238ee756451-5d9c73681b2b3923c80d",
+              "file": "tc-part2-06-report-csv.spec.ts",
+              "line": 336,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "tc-part2-07-telemetry-sec.spec.ts",
+      "file": "tc-part2-07-telemetry-sec.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "5.7 Telemetry · Load balance · Failover · API key",
+          "file": "tc-part2-07-telemetry-sec.spec.ts",
+          "line": 47,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-TEL-1 ส่ง 30 รายการกระจาย 2 upstream (least_conn) ตรงทั้ง /telemetry, /results และ nginx_access.log",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3423,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:32:11.949Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/tc-part2-07-telemetry-sec--07337-esults-และ-nginx-access-log-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d85295adb65315622cbe-d37c4ab27f99671117bb",
+              "file": "tc-part2-07-telemetry-sec.spec.ts",
+              "line": 48,
+              "column": 3
+            },
+            {
+              "title": "TC-TEL-2 หยุด mock-ai-1 แล้วส่ง 20 รายการต้อง failover ไม่เกิด ERROR และเปิดคืนจน state=up ใน finally",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 64892,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": " Container shopsnap-mock-ai-1-1 Stopping \n"
+                        },
+                        {
+                          "text": " Container shopsnap-mock-ai-1-1 Stopped \n"
+                        },
+                        {
+                          "text": " Container shopsnap-mock-ai-1-1 Starting \n"
+                        },
+                        {
+                          "text": " Container shopsnap-mock-ai-1-1 Started \n"
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:32:15.376Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/tc-part2-07-telemetry-sec--c129d-ิดคืนจน-state-up-ใน-finally-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d85295adb65315622cbe-591de64b85464f2f378f",
+              "file": "tc-part2-07-telemetry-sec.spec.ts",
+              "line": 129,
+              "column": 3
+            },
+            {
+              "title": "TC-SEC-1 NGINX ปฏิเสธคำขอไม่มี/ผิด API key ด้วย 401 ไม่ส่งต่อ upstream และไม่กระทบ /telemetry",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2691,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T04:33:20.269Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/shopsnap-d/app/hw/test/e2e/test-results/tc-part2-07-telemetry-sec--f4fab-tream-และไม่กระทบ-telemetry-chromium/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d85295adb65315622cbe-7c541d4feb435da40a54",
+              "file": "tc-part2-07-telemetry-sec.spec.ts",
+              "line": 241,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-22T04:29:02.692Z",
+    "duration": 260378.065,
+    "expected": 61,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

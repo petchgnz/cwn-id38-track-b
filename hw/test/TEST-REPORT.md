@@ -10,6 +10,8 @@
 
 ## 1. สรุปผล
 
+> **ผลสุดท้ายหลังแก้เว็บ:** ตัวเลขในหัวข้อนี้และตารางรายข้อเป็นผลของรอบหลักก่อนแก้ · `TC-SYS-2` ล้มเพราะ build-stamp แสดง commit `dev` · แก้ใน commit `7ba0284` แล้วรัน `TC-SYS-2` ซ้ำผ่าน · ผลรวมสุดท้าย **61 / 61 ผ่าน** และไม่มีข้อบกพร่องเปิดค้าง (ดูภาคผนวกท้ายรายงาน)
+
 | รายการ | ค่า |
 |---|---|
 | TC ที่รัน | **61 / 61** (รัน 2 รอบติดกัน) |
@@ -196,3 +198,4 @@ python3 ../evidence/run/make_gifs.py test-results/run2-results.json ../../eviden
 - **การแก้:** commit `7ba0284` เพิ่ม `web/lib/git-commit.ts` ให้ build-stamp อ่านรหัส commit จาก `.git` ของ repo ที่ mount แบบอ่านอย่างเดียว (`../../.git:/repo-git:ro` ใน `docker-compose.yml`) เมื่อไม่ได้ตั้ง `GIT_COMMIT`
 - **ทดสอบซ้ำ:** 2026-12-22T04:08:29Z รัน `npx playwright test -g "TC-SYS-2"` กับเว็บที่ build ใหม่ (build-stamp แสดง `7ba0284`) → **ผ่าน** (expected 1 · unexpected 0) · ผลดิบ `test/evidence/run/rerun-TC-SYS-2.json` · GIF `evidence/gif/TC-SYS-2.gif` สร้างใหม่จากรอบนี้
 - **ผลรวมหลังแก้:** ผ่าน **61 / 61 = 100%** · ข้อบกพร่องที่ยังเปิด **0** · Exit Criteria X-1 – X-8 ผ่าน และ X-9 ผ่านตาม `BUG-HUNT.md` (จับได้ 3 / 3)
+- **รันชุดเต็มซ้ำบน build ที่แก้แล้ว (ปิด X-9 ข้อคืน `BUG_MODE=0`):** 2026-12-22T04:29:02Z รัน Playwright ครบ 61 TC ด้วย `BUG_MODE=0` บน commit `7ba0284` → **ผ่าน 61 / 61** · flaky 0 · ใช้เวลา 260 s · ผลดิบ `test/evidence/run/results-final.json`
