@@ -11,7 +11,8 @@
 | acc_gender | 88.7 | 92.7 | +4.0 จุด |
 | acc_colour | 58.7 | 72.1 | +13.4 จุด |
 
-- ที่มา: บรรทัด `VAL METRICS` ของ `run_eval.py --mode val --model both` ซึ่งคำนวณจาก `val_predictions.jsonl` (ถูก 739/887/587 → 995/927/721 จาก 1,000)
+- ที่มา: คำนวณซ้ำจาก `val_predictions.jsonl` (ช่อง `answer` เทียบ `truth`, 1,000 รายการต่อโมเดล) · ตอบถูก category/gender/colour: baseline 739/887/587 → trained 995/927/721
+- ค่า acc_mean **88.4** ใน `val-log.csv` และ `model-card.json` เป็นค่าตอนเทรน (PyTorch `generate` บน 2 GPU) ส่วน **88.1** ข้างบนวัดผ่าน vLLM หลัง NGINX ด้วย prompt เดียวกัน ต่างกันเล็กน้อยจากการถอดรหัสคนละ engine จึงไม่ใช่ความขัดแย้งของข้อมูล
 
 ## 2. รายการของชุดวัดผลลับที่โมเดลที่เทรนตอบผิด (ดูด้วยตา · ไม่เกิน 10 รายการ)
 
