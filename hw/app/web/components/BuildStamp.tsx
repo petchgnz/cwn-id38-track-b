@@ -1,9 +1,10 @@
 import React from 'react';
+import { shortCommit } from '@/lib/git-commit';
 
 export function BuildStamp() {
   const tag = process.env.STUDENT_TAG || 'hw-38b-efupa7';
   const mode = process.env.AI_MODE || 'mock';
-  const commit = (process.env.GIT_COMMIT || process.env.GIT_SHA || '').trim().slice(0, 7) || 'dev';
+  const commit = shortCommit();
   const now = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
   const vast = mode === 'gpu' ? (process.env.VAST_INSTANCE_ID || process.env.CONTAINER_ID || 'unknown') : '';
   const parts = [tag, mode, commit, `${now} UTC`];
