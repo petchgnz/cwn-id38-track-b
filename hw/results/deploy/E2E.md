@@ -3,7 +3,7 @@
 - **เวลา:** 2026-12-21 23:48:58 UTC · phase `serve` · Vast.ai instance `67210075` (2× RTX 4090)
 - **เส้นทาง:** เว็บบนเครื่องเรา (`AI_MODE=gpu`, `AI_BASE_URL=http://host.docker.internal:18081`) → SSH tunnel → NGINX `:8080` (แบบที่ 3: vLLM 2 replica `:8001` GPU 0 · `:8002` GPU 1 พร้อม LoRA adapter `shopsnap`)
 - **รายการที่ส่ง:** 10 รายการแรกของ `ORDER` (ไอดีของชุดวัดผลลับเรียงตาม `sha256("efupa7ainn6r:<id>")`) ส่งเป็นชุดปกติ 1 ชุดโดย `staff1` ร้าน U1
-- **ภาพ:** [`evidence/gif/gpu-e2e.gif`](../../../evidence/gif/gpu-e2e.gif) · หน้า `/results` จนทุกรายการได้สถานะ แล้ว `admin1` เปิด `/telemetry` เห็น upstream `127.0.0.1:8001` และ `127.0.0.1:8002` เป็น `up` · `build-stamp` ติดขอบล่างจอ (ป้ายเครื่อง · `AI_MODE=gpu` · commit · `vast:67210075` · เวลา UTC)
+- **ภาพ:** [`evidence/gif/gpu-e2e.gif`](../../evidence/gif/gpu-e2e.gif) · หน้า `/results` จนทุกรายการได้สถานะ แล้ว `admin1` เปิด `/telemetry` เห็น upstream `127.0.0.1:8001` และ `127.0.0.1:8002` เป็น `up` · `build-stamp` ติดขอบล่างจอ (ป้ายเครื่อง · `AI_MODE=gpu` · commit · `vast:67210075` · เวลา UTC)
 - **ตรวจกับล็อก:** `request_id` ทั้ง 10 รายการพบใน `results/serving/nginx_access.log` รายการละ 1 บรรทัด (`grep -c <request_id>` = 1 ทุกตัว)
 
 | ลำดับ ORDER | ไฟล์ | สถานะ | upstream | request_id |
