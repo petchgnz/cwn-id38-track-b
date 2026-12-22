@@ -10,7 +10,7 @@ export function BuildStamp() {
   if (mode === 'gpu') parts.push(`vast:${vast}`);
 
   return (
-    <footer className="mt-8 border-t border-slate-200 py-3 text-center text-xs text-slate-500">
+    <footer className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white/95 py-2 text-center text-xs text-slate-600">
       <span
         data-testid="build-stamp"
         data-student-tag={tag}

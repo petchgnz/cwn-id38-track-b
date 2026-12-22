@@ -18,7 +18,7 @@ export interface TelemetryData {
   upstreams: UpstreamRow[];
 }
 
-const STALE_MS = 30_000;
+const STALE_MS = Number(process.env.TELEMETRY_STALE_MS) || 30_000;
 
 export async function loadTelemetry(): Promise<TelemetryData> {
   const [pendingRows, stateRows, upstreamRows] = await Promise.all([

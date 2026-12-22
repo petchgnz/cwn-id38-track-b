@@ -1,0 +1,28 @@
+{
+  "tag": "hw-38b-efupa7",
+  "base_model": "Qwen/Qwen3-VL-2B-Instruct",
+  "train_seconds": 1926.8,
+  "best_epoch": 4,
+  "files": [
+    {
+      "name": "adapter.tar.gz",
+      "sha256": "e6ba72fe0d09f1033ce15e8f811c507f13c660fd4b6d08b0c4d4361f15e314df",
+      "bytes": 64588207
+    }
+  ],
+  "method": "lora",
+  "lora_rank": 16,
+  "selected_checkpoint": "epoch-4",
+  "served_name": "shopsnap",
+  "baseline": "Qwen/Qwen3-VL-2B-Instruct without adapter",
+  "val_best": {
+    "val_loss": 0.40705058470340555,
+    "acc_category": 99.4,
+    "acc_gender": 93.0,
+    "acc_colour": 72.7,
+    "acc_mean": 88.4
+  },
+  "trainable_params": 17432576,
+  "total_params": 2144964608,
+  "seed": 2822728898
+}

@@ -36,8 +36,11 @@ services:
       MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
       STUDENT_TAG: ${STUDENT_TAG:-hw-38b-efupa7}
       VAST_INSTANCE_ID: ${VAST_INSTANCE_ID:-}
+      TELEMETRY_STALE_MS: ${TELEMETRY_STALE_MS:-30000}
       GIT_SHA: ${GIT_SHA:-dev}
       GIT_COMMIT: ${GIT_COMMIT:-${GIT_SHA:-dev}}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       - uploads:/app/uploads
     healthcheck:
